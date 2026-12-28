@@ -39,3 +39,6 @@ server/database.db-wal
 *.njsproj
 *.sln
 *.sw?
+
+# Dossier temporaire de build
+.vite-ssg-temp

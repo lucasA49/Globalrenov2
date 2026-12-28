@@ -25,7 +25,7 @@ const ToolbarBtn = ({ onClick, active, title, children }) => (
 export default function TipTapEditor({ value, onChange }) {
   const editor = useEditor({
     extensions: [
-      StarterKit,
+      StarterKit.configure({ link: false }), // Link est configuré juste en dessous
       Link.configure({ openOnClick: false, HTMLAttributes: { class: 'text-[#4F7A28] underline' } }),
       Image.configure({ HTMLAttributes: { class: 'max-w-full rounded-lg my-4' } }),
       Placeholder.configure({ placeholder: 'Rédigez votre article ici...' }),
@@ -40,8 +40,9 @@ export default function TipTapEditor({ value, onChange }) {
   });
 
   useEffect(() => {
-    if (editor && value !== editor.getHTML()) {
-      editor.commands.setContent(value || '', false);
+    // Un éditeur pas encore prêt ou déjà détruit n'a pas de schéma : getHTML() planterait la page
+    if (editor && !editor.isDestroyed && editor.schema && value !== editor.getHTML()) {
+      editor.commands.setContent(value || '', { emitUpdate: false });
     }
   }, [value, editor]);
 

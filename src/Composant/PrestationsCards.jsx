@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { CloudRain } from "lucide-react";
+import Photo from "./Photo";
 
 export default function PrestationsCards() {
   return (
@@ -21,8 +22,9 @@ export default function PrestationsCards() {
 
           {/* CARD 1 - PEINTURE */}
           <div className="group bg-gray-50 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition">
-            <img
-              src="/peinture-pro.png"
+            <Photo
+              name="peinture-pro"
+              sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 300px"
               alt="Peinture professionnelle bâtiment"
               className="h-56 w-full object-cover group-hover:scale-105 transition duration-300"
             />
@@ -43,8 +45,9 @@ export default function PrestationsCards() {
 
           {/* CARD 2 - RAVALEMENT */}
           <div className="group bg-gray-50 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition">
-            <img
-              src="/facade.png"
+            <Photo
+              name="facade"
+              sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 300px"
               alt="Ravalement de façade professionnel"
               className="h-56 w-full object-cover group-hover:scale-105 transition duration-300"
             />
@@ -65,8 +68,9 @@ export default function PrestationsCards() {
 
           {/* CARD 3 - ISOLATION */}
           <div className="group bg-gray-50 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition">
-            <img
-              src="/ite.png"
+            <Photo
+              name="ite"
+              sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 300px"
               alt="Isolation thermique extérieure"
               className="h-56 w-full object-cover group-hover:scale-105 transition duration-300"
             />
@@ -109,4 +113,4 @@ export default function PrestationsCards() {
       </div>
     </section>
   );
-}
+}

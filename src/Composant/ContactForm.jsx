@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Send, User, Mail, Phone, MessageSquare, Tag } from 'lucide-react';
-import emailjs from '@emailjs/browser'; // 1. Import d'EmailJS
+import { Send, User, Mail, MapPin, Phone, MessageSquare, Tag } from 'lucide-react';
+import { BUSINESS } from '../lib/business';
 
 const ContactForm = () => {
   // État pour gérer les données du formulaire
@@ -8,6 +8,7 @@ const ContactForm = () => {
     nom: '',
     email: '',
     telephone: '',
+    ville: '',
     sujet: '',
     message: ''
   });
@@ -22,7 +23,7 @@ const ContactForm = () => {
   };
 
   // Gestion de la soumission du formulaire
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitStatus(null);
@@ -39,37 +40,34 @@ const ContactForm = () => {
       email: formData.email,
       phone_number: formData.telephone,
       subject: formData.sujet,
-      message_content: formData.message,
+      // La ville est ajoutée au message : le modèle EmailJS n'a pas de champ dédié
+      message_content: formData.ville
+        ? `Ville du chantier : ${formData.ville}\n\n${formData.message}`
+        : formData.message,
     };
 
-    // 3. Envoi via EmailJS
-    emailjs.send(serviceID, templateID, templateParams, publicKey)
-      .then((response) => {
-        console.log('SUCCESS!', response.status, response.text);
-        setSubmitStatus('success');
-        setIsSubmitting(false);
-        
-        // Reset du formulaire après succès
-        setFormData({ nom: '', email: '', telephone: '', sujet: '', message: '' });
-        
-        // Effacer le message de succès après 5 secondes
-        setTimeout(() => setSubmitStatus(null), 5000);
-      })
-      .catch((err) => {
-        console.error('FAILED...', err);
-        setSubmitStatus('error');
-        setIsSubmitting(false);
-      });
+    // 3. Envoi via EmailJS (chargé seulement au moment de l'envoi)
+    try {
+      const { default: emailjs } = await import('@emailjs/browser');
+      await emailjs.send(serviceID, templateID, templateParams, publicKey);
+      setSubmitStatus('success');
+      setFormData({ nom: '', email: '', telephone: '', ville: '', sujet: '', message: '' });
+    } catch (err) {
+      console.error('Envoi du formulaire impossible', err);
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   // Classes Tailwind réutilisables
   const labelClass = "flex items-center gap-2 text-sm font-medium text-gray-700 mb-2";
   const inputWrapperClass = "relative";
-  const inputClass = "w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 text-gray-900 placeholder-gray-400 transition-all duration-200 ease-in-out focus:bg-white focus:border-[#1F7A5A] focus:ring-2 focus:ring-[#1F7A5A]/20 outline-none";
+  const inputClass = "w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-300 text-gray-900 placeholder-gray-500 transition-all duration-200 ease-in-out focus:bg-white focus:border-[#1F7A5A] focus:ring-2 focus:ring-[#1F7A5A]/20 outline-none";
 
   return (
     <section className="py-16 bg-white">
-      <div className="max-w-4xl mt-20 mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mt-12 md:mt-16 mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* En-tête */}
         <div className="text-center mb-12">
@@ -79,6 +77,12 @@ const ContactForm = () => {
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Remplissez le formulaire ci-dessous et notre équipe d'experts vous recontactera sous 24h pour discuter de vos besoins en rénovation.
           </p>
+          <a
+            href={`tel:${BUSINESS.telephone}`}
+            className="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-md border-2 border-[#4F7A28] text-[#4F7A28] font-bold hover:bg-[#4F7A28] hover:text-white transition"
+          >
+            <Phone className="w-5 h-5" aria-hidden="true" /> Plus rapide ? {BUSINESS.telephoneDisplay}
+          </a>
         </div>
 
         {/* Carte du formulaire */}
@@ -86,15 +90,17 @@ const ContactForm = () => {
           
           {/* Messages de succès/erreur */}
           {submitStatus === 'success' && (
-            <div className="mb-8 p-4 bg-green-50 border-l-4 border-[#1F7A5A] text-green-800 rounded-r-lg">
+            <div role="status" className="mb-8 p-4 bg-green-50 border-l-4 border-[#1F7A5A] text-green-800 rounded-r-lg">
               <p className="font-medium">Message envoyé avec succès !</p>
-              <p className="text-sm">Merci de nous avoir contactés. Un email de confirmation vous a été envoyé.</p>
+              <p className="text-sm">Merci de nous avoir contactés, nous revenons vers vous sous 24h.</p>
             </div>
           )}
           {submitStatus === 'error' && (
-            <div className="mb-8 p-4 bg-red-50 border-l-4 border-red-500 text-red-800 rounded-r-lg">
+            <div role="alert" className="mb-8 p-4 bg-red-50 border-l-4 border-red-500 text-red-800 rounded-r-lg">
               <p className="font-medium">Une erreur est survenue.</p>
-              <p className="text-sm">Veuillez vérifier votre connexion ou nous contacter directement par téléphone.</p>
+              <p className="text-sm">Veuillez vérifier votre connexion ou nous appeler au{" "}
+                <a href={`tel:${BUSINESS.telephone}`} className="font-bold underline">{BUSINESS.telephoneDisplay}</a>.
+              </p>
             </div>
           )}
 
@@ -110,6 +116,7 @@ const ContactForm = () => {
                   type="text"
                   id="nom"
                   name="nom"
+                  autoComplete="name"
                   required
                   value={formData.nom}
                   onChange={handleChange}
@@ -129,6 +136,7 @@ const ContactForm = () => {
                   type="email"
                   id="email"
                   name="email"
+                  autoComplete="email"
                   required
                   value={formData.email}
                   onChange={handleChange}
@@ -148,6 +156,7 @@ const ContactForm = () => {
                   type="tel"
                   id="telephone"
                   name="telephone"
+                  autoComplete="tel"
                   value={formData.telephone}
                   onChange={handleChange}
                   placeholder="06 12 34 56 78"
@@ -156,10 +165,29 @@ const ContactForm = () => {
               </div>
             </div>
 
-            {/* Champ Sujet */}
+            {/* Champ Ville */}
             <div className="md:col-span-1">
+              <label htmlFor="ville" className={labelClass}>
+                <MapPin className="w-4 h-4 text-[#1F7A5A]" /> Ville du chantier
+              </label>
+              <div className={inputWrapperClass}>
+                <input
+                  type="text"
+                  id="ville"
+                  name="ville"
+                  autoComplete="address-level2"
+                  value={formData.ville}
+                  onChange={handleChange}
+                  placeholder="Cholet"
+                  className={inputClass}
+                />
+              </div>
+            </div>
+
+            {/* Champ Sujet */}
+            <div className="md:col-span-2">
               <label htmlFor="sujet" className={labelClass}>
-                <Tag className="w-4 h-4 text-[#1F7A5A]" /> Sujet de la demande *
+                <Tag className="w-4 h-4 text-[#1F7A5A]" /> Votre projet *
               </label>
               <div className={inputWrapperClass}>
                 <select
@@ -171,8 +199,14 @@ const ContactForm = () => {
                   className={`${inputClass} appearance-none cursor-pointer`}
                   style={{ backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`, backgroundPosition: `right 1rem center`, backgroundRepeat: `no-repeat`, backgroundSize: `1.5em 1.5em`}}
                 >
-                  <option value="" disabled>Sélectionnez un sujet</option>
-                  <option value="Devis">Demande de devis</option>
+                  <option value="" disabled>Choisissez le type de travaux</option>
+                  <optgroup label="Devis gratuit">
+                    <option value="Devis – Isolation extérieure">Isolation thermique extérieure</option>
+                    <option value="Devis – Façade">Ravalement et enduit de façade</option>
+                    <option value="Devis – Toiture">Couverture et toiture</option>
+                    <option value="Devis – Peinture">Peinture intérieure ou extérieure</option>
+                    <option value="Devis – Plusieurs travaux">Plusieurs types de travaux</option>
+                  </optgroup>
                   <option value="Information">Demande d'information</option>
                   <option value="Partenariat">Proposition de partenariat</option>
                   <option value="Autre">Autre</option>

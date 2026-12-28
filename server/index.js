@@ -124,6 +124,16 @@ app.get('/sitemap.xml', async (_req, res) => {
 
 // Servir le frontend React si dist/ est buildé (prod)
 if (hasDist) {
+  // Anciennes grandes photos PNG/JPG (encore connues de Google Images) → version légère
+  app.get(/^\/(banniere-prestation|bannerserv|readesk|contact|facade|facadeserv|ite|iteserv|peinture-pro|peintureextint)\.png$|^\/(avantfacade)\.jpg$/, (req, res) => {
+    res.redirect(301, `/img/${req.params[0] || req.params[1]}-1200.webp`);
+  });
+
+  // Fichiers /assets : leur nom change à chaque build, donc cache d'un an sans risque.
+  // Un fichier absent répond 404 (et non la page d'accueil).
+  app.use('/assets', express.static(path.join(distPath, 'assets'), { maxAge: '1y', immutable: true }), (_req, res) => res.sendStatus(404));
+  app.use('/img', express.static(path.join(distPath, 'img'), { maxAge: '30d' }), (_req, res) => res.sendStatus(404));
+
   // extensions: /services sert services.html (page prérendue pour le GEO)
   app.use(express.static(distPath, { extensions: ['html'] }));
   app.get('*', (_req, res) => res.sendFile(path.join(distPath, 'spa.html')));

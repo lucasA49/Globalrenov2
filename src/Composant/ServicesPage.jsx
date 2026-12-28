@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import Photo from './Photo';
 import {
   Check, ShieldCheck, Home, Sparkles,
   BrickWall, Droplets, Leaf,
@@ -13,7 +14,7 @@ const servicesData = [
     anchor: "service-1", // Doit matcher le NavLink (to="/services#service-1")
     title: "Peinture intérieure & extérieure",
     description: "Donnez vie à vos espaces avec nos services de peinture haut de gamme.",
-    imageSrc: "/peintureextint.png", 
+    photo: "peintureextint",
     checklist: ["Protection durable", "Valorisation du bien", "Finitions parfaites"],
     benefits: [
       { icon: ShieldCheck, text: "Protection durable", color: "text-green-600" },
@@ -26,7 +27,7 @@ const servicesData = [
     anchor: "service-2",
     title: "Ravalement & enduit de façade",
     description: "Protégez votre structure contre les intempéries et redonnez-lui son éclat.",
-    imageSrc: "/facadeserv.png", 
+    photo: "facadeserv",
     checklist: ["Traitement curatif", "Imperméabilisation", "Respect du bâti"],
     benefits: [
       { icon: BrickWall, text: "Renfort", color: "text-orange-600" },
@@ -39,7 +40,7 @@ const servicesData = [
     anchor: "service-3",
     title: "Isolation thermique extérieure",
     description: "Réduisez vos factures d'énergie et améliorez votre confort thermique. Entreprise certifiée RGE : vos travaux peuvent être éligibles à MaPrimeRénov' et aux primes CEE.",
-    imageSrc: "/iteserv.png",
+    photo: "iteserv",
     checklist: ["Zéro ponts thermiques", "Gain de confort", "Certifié RGE — éligible aides de l'État"],
     benefits: [
       { icon: Coins, text: "Économies", color: "text-yellow-600" },
@@ -53,7 +54,7 @@ const servicesData = [
     title: "Couverture & toiture",
     description: "Réparation de fuites, remplacement de tuiles, démoussage et entretien de votre toiture pour la protéger durablement.",
     // TODO Lucas : envoie-moi une photo d'un de tes chantiers toiture et je
-    // remplace ce visuel par une vraie photo (imageSrc: "/toiture.png").
+    // remplace ce visuel par une vraie photo (photo: "toiture").
     iconFallback: CloudRain,
     checklist: ["Réparation de fuites", "Remplacement de tuiles", "Démoussage & entretien"],
     benefits: [
@@ -67,12 +68,12 @@ const servicesData = [
 const ServiceSection = ({ service, isReversed }) => (
   <div 
     id={service.anchor} 
-    className={`flex flex-col ${isReversed ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-12 mb-32 scroll-mt-28`}
+    className={`flex flex-col ${isReversed ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-8 lg:gap-12 mb-16 lg:mb-28 scroll-mt-28`}
   >
     <div className="w-full lg:w-1/2">
       <div className="aspect-[4/3] rounded-3xl overflow-hidden shadow-xl">
-        {service.imageSrc ? (
-          <img src={service.imageSrc} alt={service.title} className="w-full h-full object-cover" />
+        {service.photo ? (
+          <Photo name={service.photo} alt={service.title} sizes="(max-width: 1023px) 100vw, 600px" className="w-full h-full object-cover" />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#4F7A28]/10 to-[#4F7A28]/20">
             <service.iconFallback className="w-24 h-24 text-[#4F7A28]" strokeWidth={1.5} />
@@ -99,6 +100,12 @@ const ServiceSection = ({ service, isReversed }) => (
           </div>
         ))}
       </div>
+      <Link
+        to="/contact"
+        className="inline-block bg-[#4F7A28] hover:bg-[#3f621f] text-white px-6 py-3 rounded-md font-semibold transition"
+      >
+        Demander un devis gratuit
+      </Link>
     </div>
   </div>
 );
@@ -119,9 +126,6 @@ export default function ServicesPage() {
         }, 100);
         return () => clearTimeout(timer);
       }
-    } else {
-      // Si pas de hash, on remonte en haut de page (important pour le changement de page)
-      window.scrollTo({ top: 0, behavior: 'instant' });
     }
   }, [hash]);
 

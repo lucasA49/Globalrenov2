@@ -1,41 +1,38 @@
-import React from 'react';
-import { NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
+import Photo from "./Photo";
 
 export default function RealizationsBannerDesktop() {
-  const greenBrandColor = "#4F7A28";
-
   return (
-    <section
-      className="relative w-full min-h-[500px] lg:min-h-[650px] bg-cover lg:bg-[length:100%_auto] bg-right-center bg-no-repeat flex items-center overflow-hidden"
-      style={{
-        backgroundImage: "url('/readesk.png')",
-        backgroundColor: '#f9fafb',
-      }}
-    >
-      {/* Conteneur principal centré */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full relative z-10">
-        {/* Bloc texte */}
-        <div className="w-full lg:w-5/12 space-y-8 pl-4 md:pl-0">
+    <section className="relative w-full mt-20 min-h-[380px] lg:min-h-[520px] flex items-center overflow-hidden bg-gray-50">
+      <Photo
+        name="readesk"
+        alt=""
+        sizes="(max-width: 767px) 150vw, 100vw"
+        priority
+        className="absolute inset-0 w-full h-full object-cover object-right"
+      />
+      {/* Voile clair : garde le titre lisible par-dessus les photos */}
+      <div className="absolute inset-0 bg-white/75 md:bg-transparent md:bg-gradient-to-r md:from-white md:via-white/85 md:via-35% md:to-transparent md:to-65%"></div>
 
-          {/* Titre avec soulignement */}
-          <div className="relative inline-block">
-            <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 z-10 relative">
-              NOS RÉALISATIONS
-            </h1>
-            <div className="absolute bottom-1 left-0 w-full h-3 bg-green-500/30 -z-0 rounded-full transform -rotate-1"></div>
-          </div>
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 space-y-8">
+        <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900">
+          NOS RÉALISATIONS
+          <span className="block mt-3 w-24 h-1.5 bg-[#4F7A28] rounded-full"></span>
+        </h1>
 
-          {/* Bouton CTA */}
-          <div>
-            <NavLink
-              to="/realisations"
-              className="inline-flex items-center justify-center px-8 py-4 text-base md:text-lg font-bold text-white uppercase tracking-wider rounded shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-in-out"
-              style={{ backgroundColor: greenBrandColor }}
-            >
-              Découvrir tous nos projets
-            </NavLink>
-          </div>
-
+        <div className="flex flex-wrap gap-4">
+          <Link
+            to="/contact"
+            className="bg-[#4F7A28] hover:bg-[#3f621f] text-white px-6 py-3 rounded-md font-semibold transition"
+          >
+            Demander un devis gratuit
+          </Link>
+          <a
+            href="#chantiers"
+            className="bg-white border border-[#4F7A28] text-[#4F7A28] hover:bg-gray-50 px-6 py-3 rounded-md font-semibold transition"
+          >
+            Voir les chantiers
+          </a>
         </div>
       </div>
     </section>

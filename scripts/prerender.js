@@ -18,10 +18,12 @@ let template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 template = template.replace('</head>', `    ${businessJsonLd}\n  </head>`);
 fs.writeFileSync(path.join(dist, 'spa.html'), template);
 
-// React 19 rend <title>/<meta>/<link>/JSON-LD là où ils sont déclarés :
+// React 19 rend <title>/<meta>/<link> là où ils sont déclarés :
 // on les remonte dans le <head>, marqués data-prerender pour que main.jsx
 // les retire avant que React ne remette les siens (évite les doublons).
-const HEAD_TAG = /<title>[\s\S]*?<\/title>|<meta [^>]*?\/?>|<link rel="canonical"[^>]*?\/?>|<script type="application\/ld\+json">[\s\S]*?<\/script>/g;
+// Le JSON-LD reste dans le <body> (accepté par Google) : React l'y attend quand
+// il reprend la page.
+const HEAD_TAG = /<title>[\s\S]*?<\/title>|<meta [^>]*?\/?>|<link rel="canonical"[^>]*?\/?>/g;
 
 for (const url of Object.keys(routes)) {
   let body = render(url);
