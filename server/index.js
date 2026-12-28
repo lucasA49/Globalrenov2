@@ -8,6 +8,7 @@ const rateLimit = require('express-rate-limit');
 const { uploadsDir } = require('./config/paths');
 const { syncAdmin } = require('./lib/admin');
 const db = require('./config/db'); // initialise la base (fichier local ou Turso)
+const { syncArticles } = require('./lib/syncArticles');
 
 // Si JWT_SECRET n'est pas défini (variables d'environnement perdues lors d'un
 // redéploiement Hostinger), on génère une clé aléatoire et on la garde en base :
@@ -153,6 +154,8 @@ if (hasDist) {
 }
 
 const PORT = process.env.PORT || 5001;
-db.ready.then(syncAdmin).then(ensureJwtSecret).then(() => {
+// Un souci sur les articles ne doit pas empêcher le site de démarrer.
+const publishArticles = () => syncArticles().catch((err) => console.error('Articles non synchronisés :', err));
+db.ready.then(syncAdmin).then(ensureJwtSecret).then(publishArticles).then(() => {
   app.listen(PORT, () => console.log(`🚀 Global Réno → http://localhost:${PORT}`));
 });
