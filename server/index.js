@@ -90,7 +90,6 @@ app.get('/sitemap.xml', async (_req, res) => {
     { loc: `${SITE}/realisations`, priority: '0.8', changefreq: 'monthly' },
     { loc: `${SITE}/contact`, priority: '0.7', changefreq: 'yearly' },
     { loc: `${SITE}/blog`, priority: '0.9', changefreq: 'daily' },
-    { loc: `${SITE}/mentions-legales`, priority: '0.3', changefreq: 'yearly' },
   ];
 
   const articles = await db.all('SELECT slug, updated_at FROM articles WHERE published = 1 ORDER BY updated_at DESC');
