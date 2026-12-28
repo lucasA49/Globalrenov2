@@ -22,7 +22,7 @@ const ContactSection = () => {
         {/* Partie Gauche : Texte et Bouton */}
         <div className="w-full md:w-3/5 text-white space-y-6">
           <h2 className="text-3xl md:text-4xl font-bold drop-shadow-md">
-            Demandez Votre Devis Gratuit!
+            Demandez votre devis gratuit
           </h2>
           <p className="text-sm md:text-base font-light opacity-90 leading-relaxed max-w-lg">
             Contactez-nous dès aujourd'hui pour un devis gratuit et rapide, personnalisé à votre projet.
@@ -33,7 +33,7 @@ const ContactSection = () => {
               to="/contact"
               className="mt-4 inline-block bg-[#D99018] hover:bg-[#e9a530] text-gray-900 text-sm font-bold py-3 px-8 rounded shadow-lg uppercase tracking-wide transition-colors duration-300 border-b-4 border-[#a66e12]"
             >
-              Contactez-nous
+              Demander mon devis
             </NavLink>
             <a
               href="tel:+33682312459"

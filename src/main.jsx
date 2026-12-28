@@ -1,6 +1,6 @@
-import React, { lazy, Suspense } from "react";
+import React, { lazy, Suspense, useEffect } from "react";
 import ReactDOM from "react-dom/client";
-import { createBrowserRouter, Outlet, RouterProvider, ScrollRestoration } from "react-router-dom";
+import { createBrowserRouter, Outlet, RouterProvider, ScrollRestoration, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import "./App.css";
 
@@ -13,6 +13,7 @@ import AgencePlabennec from "./Pages/AgencePlabennec";
 import ServiceDetail from "./Pages/ServiceDetail";
 import { SERVICE_PAGES } from "./lib/services";
 import NotFound from "./Pages/NotFound";
+import { setPreviousPage, startStats } from "./lib/stats";
 
 // Code splitting — chargement à la demande
 // Blog : le HTML envoyé par le serveur reste affiché jusqu'à ce que la page soit
@@ -37,12 +38,17 @@ const Loader = () => (
 );
 
 // Remonte en haut à chaque changement de page (et retrouve la position au retour arrière)
-const Root = () => (
-  <>
-    <Outlet />
-    <ScrollRestoration />
-  </>
-);
+const Root = () => {
+  const { pathname } = useLocation();
+  useEffect(() => setPreviousPage(pathname), [pathname]);
+
+  return (
+    <>
+      <Outlet />
+      <ScrollRestoration />
+    </>
+  );
+};
 
 const router = createBrowserRouter([{ element: <Root />, children: [
   // Site public
@@ -83,6 +89,8 @@ const router = createBrowserRouter([{ element: <Root />, children: [
   // Toute autre URL : vraie page 404 (au lieu du message brut de React Router)
   { path: "*", element: <NotFound /> },
 ] }]);
+
+startStats();
 
 // Retire les balises <head> du prérendu : React remet celles de la page courante.
 document.querySelectorAll("[data-prerender]").forEach((el) => el.remove());

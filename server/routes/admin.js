@@ -2,10 +2,16 @@ const express = require('express');
 const db = require('../config/db');
 const protect = require('../middleware/protect');
 const { upload, processImage } = require('../middleware/upload');
+const { readStats } = require('../lib/stats');
 const { generateId, generateSlug, rowToArticle } = require('../lib/helpers');
 
 const router = express.Router();
 router.use(protect);
+
+// GET /api/admin/stats?days=30 — visites, appels et devis
+router.get('/stats', async (req, res) => {
+  res.json(await readStats([7, 30, 90].includes(Number(req.query.days)) ? Number(req.query.days) : 30));
+});
 
 // GET /api/admin/articles — liste complète
 router.get('/articles', async (_req, res) => {
