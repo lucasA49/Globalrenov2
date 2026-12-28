@@ -15,8 +15,13 @@ import { SERVICE_PAGES } from "./lib/services";
 import NotFound from "./Pages/NotFound";
 
 // Code splitting — chargement à la demande
-const BlogList = lazy(() => import("./blog/pages/BlogList"));
-const BlogArticle = lazy(() => import("./blog/pages/BlogArticle"));
+// Blog : le HTML envoyé par le serveur reste affiché jusqu'à ce que la page soit
+// chargée, pour éviter un écran de chargement au milieu de la lecture.
+const container = document.getElementById("root");
+const loadBlog = () => Promise.all([import("./blog/pages/BlogList"), import("./blog/pages/BlogArticle")]);
+const [BlogList, BlogArticle] = container.hasAttribute("data-blog")
+  ? (await loadBlog()).map((m) => m.default)
+  : [lazy(() => import("./blog/pages/BlogList")), lazy(() => import("./blog/pages/BlogArticle"))];
 const AdminRoot = lazy(() => import("./admin/AdminRoot"));
 const PrivateRoute = lazy(() => import("./admin/components/PrivateRoute"));
 const AdminLogin = lazy(() => import("./admin/pages/AdminLogin"));
@@ -82,7 +87,6 @@ const router = createBrowserRouter([{ element: <Root />, children: [
 // Retire les balises <head> du prérendu : React remet celles de la page courante.
 document.querySelectorAll("[data-prerender]").forEach((el) => el.remove());
 
-const container = document.getElementById("root");
 const app = (
   <React.StrictMode>
     <HelmetProvider>
@@ -92,7 +96,7 @@ const app = (
 );
 
 // Page prérendue : React reprend le HTML déjà affiché au lieu de tout redessiner.
-if (container.hasChildNodes()) {
+if (container.hasChildNodes() && !container.hasAttribute("data-blog")) {
   ReactDOM.hydrateRoot(container, app);
 } else {
   ReactDOM.createRoot(container).render(app);

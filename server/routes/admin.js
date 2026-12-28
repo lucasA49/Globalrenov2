@@ -32,7 +32,7 @@ router.post('/articles', async (req, res) => {
   const slug = customSlug || await generateSlug(title);
   const finalMetaTitle = metaTitle || `${title} | Global Réno`;
   const finalMetaDescription = metaDescription || (excerpt ? excerpt.slice(0, 160) : '');
-  const finalImageAlt = imageAlt || `${title} - Global Réno Cholet`;
+  const finalImageAlt = imageAlt || `${title} - Global Réno`;
 
   try {
     await db.run(`

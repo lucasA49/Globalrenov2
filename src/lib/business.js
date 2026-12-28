@@ -175,6 +175,10 @@ export const FAQ = [
     a: 'Global Réno a deux agences : 20 Rue du Champ Blanc, 49280 Mazières-en-Mauges, à côté de Cholet (Maine-et-Loire), et 11 Rue Gustave Eiffel, 29860 Plabennec, au nord de Brest (Finistère).',
   },
   {
+    q: 'Faut-il une autorisation pour ravaler sa façade à Cholet ?',
+    a: "Oui si la couleur ou les matériaux changent, avec une déclaration préalable en mairie. Le centre-ville de Cholet et une partie du Puy-Saint-Bonnet sont aussi classés site patrimonial remarquable : les travaux de façade y sont soumis à autorisation, avec l'avis de l'architecte des Bâtiments de France.",
+  },
+  {
     q: 'Quels travaux réalise Global Réno ?',
     a: "Global Réno réalise quatre types de travaux : l'isolation thermique par l'extérieur (ITE), le ravalement et l'enduit de façade, la couverture et la toiture, et la peinture intérieure et extérieure.",
   },

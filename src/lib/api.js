@@ -33,4 +33,5 @@ export const CATEGORIES = [
 export const CITY_OPTIONS = [
   'Cholet', 'Mazières-en-Mauges', 'Beaupréau', 'Saint-Macaire-en-Mauges',
   'Maulévrier', 'Mortagne-sur-Sèvre', 'Maine-et-Loire',
+  'Plabennec', 'Brest', 'Lannilis', 'Lesneven', 'Landerneau', 'Finistère',
 ];

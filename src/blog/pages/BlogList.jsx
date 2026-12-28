@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { api } from '../../lib/api';
+import { clearBlogData, peekBlogData } from '../../lib/blogData';
 import ArticleCard from '../components/ArticleCard';
 import Header from '../../Composant/Header';
 import Footer from '../../Composant/Footer';
@@ -19,13 +20,16 @@ const CATEGORIES = [
 
 export default function BlogList() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [data, setData] = useState({ articles: [], total: 0, pages: 1, currentPage: 1 });
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState(() =>
+    peekBlogData()?.articles ? peekBlogData() : { articles: [], total: 0, pages: 1, currentPage: 1 }
+  );
+  const [loading, setLoading] = useState(!peekBlogData()?.articles);
 
   const page = Number(searchParams.get('page') || 1);
   const category = searchParams.get('category') || '';
 
   useEffect(() => {
+    if (peekBlogData()?.articles && page === 1 && !category) return clearBlogData;
     setLoading(true);
     const params = { page, limit: 9 };
     if (category) params.category = category;
@@ -51,8 +55,8 @@ export default function BlogList() {
   return (
     <>
       <Helmet>
-        <title>Blog Rénovation Cholet — Conseils & Guides | Global Réno</title>
-        <meta name="description" content="Découvrez nos conseils et guides pour rénover votre toiture, ravalement de façade, isolation thermique à Cholet et dans le Maine-et-Loire." />
+        <title>Blog rénovation : conseils façade, isolation, toiture | Global Réno</title>
+        <meta name="description" content="Conseils et guides de Global Réno pour vos travaux de façade, isolation, toiture et peinture, à Cholet (49) et Plabennec (29)." />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://globalreno-renovation.fr/blog" />
         <meta property="og:title" content="Blog Rénovation Cholet | Global Réno" />
