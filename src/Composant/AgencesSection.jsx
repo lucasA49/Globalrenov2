@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { MapPin, Phone } from "lucide-react";
-import { BUSINESS, GOOGLE_BUSINESS_URL, PLABENNEC, mapsUrl } from "../lib/business";
+import { Clock, MapPin, Phone } from "lucide-react";
+import { BUSINESS, GOOGLE_BUSINESS_URL, HOURS, PLABENNEC, mapsUrl } from "../lib/business";
 
 const agences = [
   {
@@ -46,6 +46,10 @@ export default function AgencesSection() {
                   {a.telephoneDisplay}
                 </a>
               </address>
+              <p className="mt-3 flex items-center gap-3 text-gray-700">
+                <Clock className="w-5 h-5 shrink-0 text-[#4A7326]" />
+                {HOURS.text}
+              </p>
               <p className="mt-5 text-sm text-gray-600">{a.zone}</p>
               {a.page && (
                 <Link to={a.page} className="mt-5 inline-block text-[#4A7326] font-bold hover:underline">
