@@ -9,13 +9,13 @@ const SITE = 'https://globalreno-renovation.fr';
 export default function Realisation() {
   return (
     <>
-      <title>Nos Réalisations | Chantiers de Rénovation à Cholet — Global Réno</title>
-      <meta name="description" content="Découvrez nos chantiers de rénovation avant/après à Cholet et dans le Maine-et-Loire. Toiture, façade, isolation thermique, peinture réalisés par Global Réno." />
+      <title>Réalisations : façade, isolation et peinture | Global Réno</title>
+      <meta name="description" content="Un avant / après en photos et les travaux de façade, d'isolation extérieure et de peinture proposés par Global Réno, près de Cholet et à Plabennec." />
       <meta name="robots" content="index, follow" />
       <link rel="canonical" href={`${SITE}/realisations`} />
 
-      <meta property="og:title" content="Réalisations Global Réno — Chantiers à Cholet" />
-      <meta property="og:description" content="Avant/après : toiture, façade, isolation, peinture. La preuve de notre savoir-faire en images." />
+      <meta property="og:title" content="Réalisations Global Réno" />
+      <meta property="og:description" content="Un avant / après en photos et nos travaux de façade, d'isolation et de peinture." />
       <meta property="og:type" content="website" />
       <meta property="og:url" content={`${SITE}/realisations`} />
       <meta property="og:image" content={`${SITE}/apresfacade.jpg`} />

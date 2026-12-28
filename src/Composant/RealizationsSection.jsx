@@ -1,96 +1,71 @@
-import React from 'react';
-import { MessageCircle, ThumbsUp, Leaf, Briefcase, Users, Award } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Award, Briefcase, Home, Leaf, Paintbrush, Users } from 'lucide-react';
 import Photo from './Photo';
 
-
-// Données des projets
-// ⚠️ À remplacer par de vraies réalisations (photos + lieu + surface réels)
-// dès que possible. Ne jamais afficher un chiffre ou une certification
-// qui ne peut pas être justifiée au client.
-const projects = [
+// Images d'illustration : ce ne sont pas des photos de nos chantiers, et la page le dit.
+// Pour un vrai chantier (photo réelle, lieu et surface confirmés par le client),
+// ajouter une fiche à part, sans la mention « Image d'illustration ».
+const works = [
   {
-    id: 1,
     title: "Rénovation de façade",
     photo: "facadeserv",
-    year: "2025",
-    location: "Cholet",
-    surface: "300 m²",
-    testimonialIcon: MessageCircle,
-    testimonialText: "Une façade abîmée retrouve son éclat et protège mieux la maison des intempéries.",
+    icon: Home,
+    text: "Une façade nettoyée, réparée et protégée des intempéries.",
+    to: "/ravalement-facade",
+    link: "Le ravalement de façade",
   },
   {
-    id: 2,
     title: "Peinture intérieure",
     photo: "peinture-pro",
-    year: "2025",
-    location: "Mazières-en-Mauges",
-    surface: "240 m²",
-    testimonialIcon: ThumbsUp,
-    testimonialText: "Des finitions soignées et des espaces repeints avec des matériaux de qualité.",
+    icon: Paintbrush,
+    text: "Des supports bien préparés et des finitions soignées, pièce par pièce.",
+    to: "/peinture-interieure-exterieure",
+    link: "Nos travaux de peinture",
   },
   {
-    id: 3,
     title: "Isolation thermique extérieure",
     photo: "ite",
-    year: "2024",
-    location: "Chemillé-en-Anjou",
-    surface: "600 m²",
-    testimonialIcon: Leaf,
-    testimonialText: "Un meilleur confort dès le premier hiver et des économies sur la facture de chauffage.",
+    icon: Leaf,
+    text: "Des murs isolés par l'extérieur, sans perdre de surface à l'intérieur.",
+    to: "/isolation-thermique-exterieure",
+    link: "L'isolation par l'extérieur",
   },
 ];
 
 export default function RealizationsSection() {
   return (
-    <section id="chantiers" className="py-16 md:py-20 bg-white scroll-mt-20">
+    <section id="travaux" className="py-16 md:py-20 bg-white scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div>   
-        {/* --- Header de la section --- */}
-       
-          <p className="mb-12 text-lg text-gray-600 max-w-3xl mx-auto text-center">
-            Découvrez nos chantiers de rénovation et d'isolation thermique, au service des propriétaires comme des professionnels.
-          </p>
-        </div>
+        <h2 className="text-3xl font-extrabold text-gray-900 text-center mb-4">Les travaux que nous réalisons</h2>
+        <p className="mb-12 text-lg text-gray-600 max-w-3xl mx-auto text-center">
+          Trois exemples de travaux, en images d'illustration. Plus bas, un avant / après.
+        </p>
 
-        {/* --- Grille des Cartes Projets --- */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {projects.map((project) => (
-            <div key={project.id} className="bg-white rounded-3xl overflow-hidden shadow-xl border border-gray-100 flex flex-col hover:-translate-y-2 transition-transform duration-300">
-              
-              {/* Image du projet */}
-              <div className="h-64 overflow-hidden">
+          {works.map((work) => (
+            <div key={work.to} className="bg-white rounded-3xl overflow-hidden shadow-xl border border-gray-100 flex flex-col">
+              <div className="relative h-64 overflow-hidden">
                 <Photo
-                  name={project.photo}
+                  name={work.photo}
                   sizes="(max-width: 767px) 100vw, 400px"
-                  alt={project.title} 
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  alt={`${work.title} (image d'illustration)`}
+                  className="w-full h-full object-cover"
                 />
+                <span className="absolute bottom-3 left-3 bg-gray-900/85 text-white px-3 py-1 rounded-full text-xs font-medium">
+                  Image d'illustration
+                </span>
               </div>
 
-              {/* Contenu de la carte */}
               <div className="p-8 flex flex-col flex-grow">
-                <h2 className="text-2xl font-bold text-gray-900 leading-tight mb-3">
-                  {project.title}
-                </h2>
-                
-                {/* Détails (Année, Lieu, Surface) */}
-                <div className="text-sm font-medium text-gray-500 mb-6 flex flex-wrap gap-x-4 gap-y-2">
-                  <span>Année: {project.year}</span>
-                  <span>|</span>
-                  <span>Lieu: {project.location}</span>
-                  <span>|</span>
-                  <span>Surface: {project.surface}</span>
+                <h3 className="text-2xl font-bold text-gray-900 leading-tight mb-4">{work.title}</h3>
+                <div className="bg-green-50 rounded-xl p-4 flex items-start gap-3 mb-6 flex-grow">
+                  <work.icon className="w-6 h-6 text-green-600 flex-shrink-0" aria-hidden="true" />
+                  <p className="text-sm text-gray-800 font-medium leading-relaxed">{work.text}</p>
                 </div>
-
-                {/* Bloc Témoignage/Impact avec fond vert clair */}
-                <div className="bg-green-50 rounded-xl p-4 flex items-start gap-3 mb-8 flex-grow">
-                  <project.testimonialIcon className="w-6 h-6 text-green-600 flex-shrink-0 mt-1" />
-                  <p className="text-sm text-gray-800 font-medium leading-relaxed">
-                    {project.testimonialText}
-                  </p>
-                </div>
-
-                
+                <Link to={work.to} className="inline-flex items-center gap-2 py-2 text-[#4A7326] font-bold hover:underline">
+                  {work.link}
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
               </div>
             </div>
           ))}
