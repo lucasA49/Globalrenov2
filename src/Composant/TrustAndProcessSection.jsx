@@ -1,5 +1,4 @@
 import React from "react";
-import { motion } from "framer-motion";
 import {
   ShieldCheck,
   BadgeCheck,
@@ -53,26 +52,6 @@ const steps = [
   },
 ];
 
-/* =========================
-   ANIMATIONS
-========================= */
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.15 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 25 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: "easeOut" },
-  },
-};
-
 export default function TrustAndProcessSection() {
   return (
     <section className="py-20 bg-white overflow-hidden">
@@ -86,27 +65,19 @@ export default function TrustAndProcessSection() {
             NOS GARANTIES
           </h2>
 
-          <motion.div
-            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 place-items-center"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-          >
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
             {certifications.map((cert) => (
-              <motion.div
+              <div
                 key={cert.id}
-                variants={itemVariants}
                 className="group flex flex-col items-center justify-center
-                           w-40 h-40
-                           bg-white rounded-3xl p-5 text-center
+                           bg-white rounded-3xl p-6 text-center
                            border border-green-50
                            transition-all duration-300 hover:-translate-y-2
                            shadow-[0_0_12px_rgba(79,122,40,0.18)]
                            hover:shadow-[0_0_22px_rgba(79,122,40,0.35)]"
               >
                 <cert.icon
-                  className="w-10 h-10 text-green-600 mb-3 group-hover:scale-110 transition-transform"
+                  className="w-10 h-10 text-[#4F7A28] mb-3 group-hover:scale-110 transition-transform"
                   strokeWidth={1.5}
                 />
 
@@ -117,9 +88,9 @@ export default function TrustAndProcessSection() {
                 <p className="text-sm text-gray-500">
                   {cert.description}
                 </p>
-              </motion.div>
+              </div>
             ))}
-          </motion.div>
+          </div>
         </div>
 
         {/* =========================================
@@ -142,7 +113,7 @@ export default function TrustAndProcessSection() {
                   key={step.id}
                   className="flex flex-col items-center text-center relative z-10"
                 >
-                  <div className="w-24 h-24 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center shadow-lg shadow-green-500/30 mb-6 transition-transform hover:scale-105">
+                  <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#6B9E3C] to-[#4F7A28] flex items-center justify-center shadow-lg shadow-[#4F7A28]/30 mb-6 transition-transform hover:scale-105">
                     <step.icon className="w-10 h-10 text-white" strokeWidth={1.5} />
                   </div>
 

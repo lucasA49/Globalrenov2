@@ -1,2 +1,18 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+@source not "../dist";
+
+/* Laisse la place de la barre « Appeler / Devis gratuit » sous le pied de page */
+@media (width < 48rem) {
+  body:has(.mobile-call-bar) {
+    padding-bottom: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

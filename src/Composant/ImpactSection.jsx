@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight, ArrowRight, Phone } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
+import Photo from './Photo';
 import { GOOGLE_BUSINESS_URL } from '../lib/business';
 
 const ImpactSection = () => {
@@ -30,8 +31,9 @@ const ImpactSection = () => {
         <div className="relative w-full max-w-5xl mx-auto aspect-[4/5] md:aspect-video rounded-3xl overflow-hidden shadow-2xl border border-gray-200 group select-none">
           
           {/* Image APRÈS */}
-          <img 
-            src="/apresfacade.jpg" 
+          <Photo
+            name="apresfacade"
+            sizes="(max-width: 1023px) 100vw, 1024px"
             alt="Bâtiment rénové" 
             className="absolute inset-0 w-full h-full object-cover object-[center_30%]" 
           />
@@ -45,8 +47,9 @@ const ImpactSection = () => {
             className="absolute inset-0 w-full h-full overflow-hidden"
             style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
           >
-            <img 
-              src="/avantfacade.jpg" 
+            <Photo
+              name="avantfacade"
+              sizes="(max-width: 1023px) 100vw, 1024px"
               alt="Bâtiment avant" 
               className="absolute inset-0 w-full h-full object-cover object-[center_30%]"
             />
@@ -58,6 +61,7 @@ const ImpactSection = () => {
           {/* Input invisible pour le contrôle */}
           <input
             type="range"
+            aria-label="Comparer la façade avant et après les travaux"
             min="0"
             max="100"
             value={sliderPosition}
@@ -100,7 +104,7 @@ const ImpactSection = () => {
       </div>
 
       {/* --- BANNIÈRE CTA --- */}
-      <div className="w-full bg-gradient-to-r from-green-500 to-[#1F7A5A] py-16 px-4 relative overflow-hidden">
+      <div className="w-full bg-gradient-to-r from-[#4F7A28] to-[#1F7A5A] py-16 px-4 relative overflow-hidden">
         <div className="max-w-5xl mx-auto text-center relative z-10">
           <h2 className="text-3xl md:text-4xl font-black text-white mb-4 uppercase tracking-tight">
             Vous avez un projet d'envergure ?

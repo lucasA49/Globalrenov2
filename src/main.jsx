@@ -1,8 +1,7 @@
 import React, { lazy, Suspense } from "react";
 import ReactDOM from "react-dom/client";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, Outlet, RouterProvider, ScrollRestoration } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
-import { AuthProvider } from "./contexts/AuthAdminContext";
 import "./App.css";
 
 import Home from "./Pages/Home";
@@ -18,12 +17,13 @@ import NotFound from "./Pages/NotFound";
 // Code splitting — chargement à la demande
 const BlogList = lazy(() => import("./blog/pages/BlogList"));
 const BlogArticle = lazy(() => import("./blog/pages/BlogArticle"));
+const AdminRoot = lazy(() => import("./admin/AdminRoot"));
+const PrivateRoute = lazy(() => import("./admin/components/PrivateRoute"));
 const AdminLogin = lazy(() => import("./admin/pages/AdminLogin"));
 const AdminDashboard = lazy(() => import("./admin/pages/AdminDashboard"));
 const AdminArticlesList = lazy(() => import("./admin/pages/AdminArticlesList"));
 const AdminArticleNew = lazy(() => import("./admin/pages/AdminArticleNew"));
 const AdminArticleEdit = lazy(() => import("./admin/pages/AdminArticleEdit"));
-import PrivateRoute from "./admin/components/PrivateRoute";
 
 const Loader = () => (
   <div className="min-h-screen flex items-center justify-center bg-gray-50">
@@ -31,7 +31,15 @@ const Loader = () => (
   </div>
 );
 
-const router = createBrowserRouter([
+// Remonte en haut à chaque changement de page (et retrouve la position au retour arrière)
+const Root = () => (
+  <>
+    <Outlet />
+    <ScrollRestoration />
+  </>
+);
+
+const router = createBrowserRouter([{ element: <Root />, children: [
   // Site public
   { path: "/", element: <Home /> },
   { path: "/contact", element: <Contact /> },
@@ -46,6 +54,7 @@ const router = createBrowserRouter([
   { path: "/blog/:slug", element: <Suspense fallback={<Loader />}><BlogArticle /></Suspense> },
 
   // Admin
+  { element: <Suspense fallback={<Loader />}><AdminRoot /></Suspense>, children: [
   { path: "/admin/login", element: <Suspense fallback={<Loader />}><AdminLogin /></Suspense> },
   {
     path: "/admin/dashboard",
@@ -64,19 +73,27 @@ const router = createBrowserRouter([
     element: <Suspense fallback={<Loader />}><PrivateRoute><AdminArticleEdit /></PrivateRoute></Suspense>,
   },
 
+  ] },
+
   // Toute autre URL : vraie page 404 (au lieu du message brut de React Router)
   { path: "*", element: <NotFound /> },
-]);
+] }]);
 
 // Retire les balises <head> du prérendu : React remet celles de la page courante.
 document.querySelectorAll("[data-prerender]").forEach((el) => el.remove());
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+const container = document.getElementById("root");
+const app = (
   <React.StrictMode>
     <HelmetProvider>
-      <AuthProvider>
-        <RouterProvider router={router} />
-      </AuthProvider>
+      <RouterProvider router={router} />
     </HelmetProvider>
   </React.StrictMode>
 );
+
+// Page prérendue : React reprend le HTML déjà affiché au lieu de tout redessiner.
+if (container.hasChildNodes()) {
+  ReactDOM.hydrateRoot(container, app);
+} else {
+  ReactDOM.createRoot(container).render(app);
+}

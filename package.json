@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.js",
     "preview": "vite preview",
-    "start": "node server/index.js"
+    "start": "node server/index.js",
+    "photo": "node scripts/photo.js"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -29,7 +30,6 @@
     "express": "^4.19.2",
     "express-async-errors": "^3.1.1",
     "express-rate-limit": "^7.4.0",
-    "framer-motion": "^12.34.1",
     "jsonwebtoken": "^9.0.2",
     "lucide-react": "^0.563.0",
     "multer": "^1.4.5-lts.1",

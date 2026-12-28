@@ -1,16 +1,17 @@
 import React from 'react';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
+import Photo from './Photo';
 
 const ContactSection = () => {
   return (
     <section className="relative w-full">
       {/* Image de fond avec superposition verte */}
       <div className="absolute  inset-0 z-0">
-        <img 
-          src="/contact.png" 
-          alt="Handshake background" 
-          className="w-full h-full pb-12 object-cover"
+        <Photo
+          name="contact"
+          alt=""
+          className="w-full h-full object-cover"
         />
         {/* Filtre vert pour matcher l'image originale */}
         <div className="absolute inset-0 bg-lime-900/70 mix-blend-multiply"></div>
@@ -30,7 +31,7 @@ const ContactSection = () => {
           <div className="flex flex-wrap gap-3">
             <NavLink
               to="/contact"
-              className="mt-4 inline-block bg-[#D99018] hover:bg-[#b87a14] text-white text-sm font-bold py-3 px-8 rounded shadow-lg uppercase tracking-wide transition-colors duration-300 border-b-4 border-[#a66e12]"
+              className="mt-4 inline-block bg-[#D99018] hover:bg-[#e9a530] text-gray-900 text-sm font-bold py-3 px-8 rounded shadow-lg uppercase tracking-wide transition-colors duration-300 border-b-4 border-[#a66e12]"
             >
               Contactez-nous
             </NavLink>
@@ -103,4 +104,4 @@ const ContactSection = () => {
   );
 };
 
-export default ContactSection;
+export default ContactSection;

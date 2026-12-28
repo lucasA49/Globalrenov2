@@ -1,5 +1,6 @@
 import React from 'react';
 import { MessageCircle, ThumbsUp, Leaf, Briefcase, Users, Award } from 'lucide-react';
+import Photo from './Photo';
 
 
 // Données des projets
@@ -10,7 +11,7 @@ const projects = [
   {
     id: 1,
     title: "Rénovation de façade",
-    image: "/facadeserv.png",
+    photo: "facadeserv",
     year: "2025",
     location: "Cholet",
     surface: "300 m²",
@@ -20,7 +21,7 @@ const projects = [
   {
     id: 2,
     title: "Peinture intérieure",
-    image: "/peinture-pro.png",
+    photo: "peinture-pro",
     year: "2025",
     location: "Mazières-en-Mauges",
     surface: "240 m²",
@@ -30,7 +31,7 @@ const projects = [
   {
     id: 3,
     title: "Isolation thermique extérieure",
-    image: "/ite.png",
+    photo: "ite",
     year: "2024",
     location: "Chemillé-en-Anjou",
     surface: "600 m²",
@@ -41,12 +42,12 @@ const projects = [
 
 export default function RealizationsSection() {
   return (
-    <section className="py-20 bg-white">
+    <section id="chantiers" className="py-16 md:py-20 bg-white scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div>   
         {/* --- Header de la section --- */}
        
-          <p className="mt-6 text-lg text-gray-600 max-w-3xl mx-auto">
+          <p className="mb-12 text-lg text-gray-600 max-w-3xl mx-auto text-center">
             Découvrez nos chantiers de rénovation et d'isolation thermique, au service des propriétaires comme des professionnels.
           </p>
         </div>
@@ -58,8 +59,9 @@ export default function RealizationsSection() {
               
               {/* Image du projet */}
               <div className="h-64 overflow-hidden">
-                <img 
-                  src={project.image} 
+                <Photo
+                  name={project.photo}
+                  sizes="(max-width: 767px) 100vw, 400px"
                   alt={project.title} 
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                 />

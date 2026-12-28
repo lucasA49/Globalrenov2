@@ -204,7 +204,7 @@ export function businessSchema() {
       'Entreprise de rénovation certifiée RGE près de Cholet (Maine-et-Loire) : isolation thermique par l’extérieur, ravalement de façade, couverture et toiture, peinture intérieure et extérieure. Deuxième agence à Plabennec (Finistère). Devis gratuit.',
     url: `${SITE}/`,
     logo: `${SITE}/globalreno.png`,
-    image: [`${SITE}/globalreno.png`, `${SITE}/apresfacade.jpg`, `${SITE}/facade.png`],
+    image: [`${SITE}/globalreno.png`, `${SITE}/apresfacade.jpg`, `${SITE}/img/facade-1200.webp`],
     telephone: BUSINESS.telephone,
     email: BUSINESS.email,
     priceRange: '€€',

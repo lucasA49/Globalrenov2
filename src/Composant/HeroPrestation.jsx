@@ -1,31 +1,34 @@
 import { NavLink } from "react-router-dom";
+import Photo from "./Photo";
 
 export default function HeroPrestation() {
   return (
-    <section className="relative h-[70vh] mt-20 mmin-h-[500px] w-full">
+    <section className="relative flex min-h-[max(70vh,500px)] mt-20 w-full">
       
       {/* IMAGE */}
-      <img
-        src="/banniere-prestation.png"
+      <Photo
+        name="banniere-prestation"
         alt="Travaux de rénovation professionnelle"
+        sizes="(max-width: 767px) 180vw, 100vw"
+        priority
         className="absolute inset-0 w-full h-full object-cover"
       />
 
-      {/* OVERLAY
-      <div className="absolute inset-0 bg-[#1F7A5A]/85"></div> */}
+      {/* Voile sombre : sans lui, le texte blanc est illisible sur le blanc de la photo */}
+      <div className="absolute inset-0 bg-black/60 md:bg-transparent md:bg-gradient-to-r md:from-black/80 md:via-black/60 md:to-black/10"></div>
 
       {/* CONTENU */}
- <div className="relative z-10 h-full flex items-center">
-  <div className="max-w-7xl mx-auto px-6 text-white">
+ <div className="relative z-10 w-full flex items-center py-12">
+  <div className="w-full max-w-7xl mx-auto px-6 text-white">
     
     {/* Ajout de drop-shadow pour le contraste */}
     <h1 className="text-4xl md:text-5xl font-extrabold leading-tight max-w-3xl drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
       <span className="block mb-3 text-sm md:text-base font-semibold uppercase tracking-wider text-white/90">
         Global Réno · Entreprise RGE de rénovation à Cholet
       </span>
-      Votre maison perd sa chaleur ?
+      Votre maison perd sa chaleur ?
       <span className="block text-white">
-       Façade qui noircit ?
+       Façade qui noircit ?
       </span>
     </h1>
 
@@ -36,7 +39,7 @@ export default function HeroPrestation() {
           <div className="mt-8 flex flex-wrap gap-4">
             <NavLink
               to="/contact"
-              className="bg-white text-[#1F7A5A] px-6 py-3 rounded-md font-semibold hover:bg-gray-100 transition"
+              className="bg-[#D99018] text-gray-900 px-6 py-3 rounded-md font-bold hover:bg-[#e9a530] transition"
             >
               Devis gratuit et rapide
             </NavLink>
@@ -50,7 +53,7 @@ export default function HeroPrestation() {
 
             <a
               href="tel:+33682312459"
-              className="flex items-center gap-2 bg-[#D99018] hover:bg-[#b87a14] px-6 py-3 rounded-md font-semibold transition"
+              className="hidden md:flex items-center gap-2 bg-white text-[#4F7A28] hover:bg-gray-100 px-6 py-3 rounded-md font-semibold transition"
             >
               📞 06 82 31 24 59
             </a>

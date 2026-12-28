@@ -1,3 +1,5 @@
+import Photo from "./Photo";
+
 export default function HeroServices() {
   // Option A : La couleur EXACTE du header (essaie d'abord sans l'ombre)
   
@@ -8,14 +10,16 @@ export default function HeroServices() {
     <section className="relative h-[50vh] md:h-[60vh] mt-20 w-full flex items-center justify-center">
       
       {/* IMAGE DE FOND */}
-      <img
-        src="/bannerserv.png" 
+      <Photo
+        name="bannerserv"
+        sizes="(max-width: 767px) 150vw, 100vw"
+        priority
         alt="Nos Services de rénovation"
         className="absolute inset-0 w-full  h-full object-cover"
       />
 
       {/* OVERLAY */}
-      <div className="absolute inset-0 bg-black/30"></div>
+      <div className="absolute inset-0 bg-black/50"></div>
 
       {/* CONTENU */}
       <div className="relative z-10 flex flex-col items-center justify-center px-4 text-center">

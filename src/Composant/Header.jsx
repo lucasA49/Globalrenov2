@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { useState } from "react";
+import MobileCallBar from "./MobileCallBar";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -11,7 +12,8 @@ export default function Header() {
       : "text-white/90 hover:text-white hover:font-semibold transition pb-1";
 
   return (
-    // 1. Le header a maintenant un fond VERT par défaut (pour la partie droite)
+    <>
+    {/* 1. Le header a maintenant un fond VERT par défaut (pour la partie droite) */}
     <header className="fixed top-0 left-0 w-full z-50 bg-[#4F7A28] shadow-md h-20">
       
       {/* 2. LA FORME BLANCHE EN BIAIS (Background blanc trapézoïdal) */}
@@ -31,7 +33,7 @@ export default function Header() {
         {/* J'ai ajouté 'pl-6 md:pl-12 lg:pl-24' pour décoller le logo du bord gauche */}
         <div className="pl-6 md:pl-12 lg:pl-24 h-full flex items-center">
           <NavLink to="/">
-            <img src="/globalreno.png" alt="Global Reno" className="h-14 md:h-16" />
+            <img src="/img/logo.webp" alt="Global Réno" width="138" height="128" className="h-14 md:h-16 w-auto" />
           </NavLink>
         </div>
 
@@ -82,7 +84,10 @@ export default function Header() {
           </a>
 
           <button
-            className="text-white"
+            type="button"
+            className="text-white p-1"
+            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={open}
             onClick={() => setOpen(!open)}
           >
             <svg
@@ -133,7 +138,7 @@ export default function Header() {
             <a
               href="tel:+33682312459"
               onClick={() => setOpen(false)}
-              className="bg-[#D99018] text-white text-center px-4 py-2 rounded font-bold flex items-center justify-center gap-2"
+              className="bg-[#D99018] text-gray-900 text-center px-4 py-2 rounded font-bold flex items-center justify-center gap-2"
             >
               📞 Appeler le 06 82 31 24 59
             </a>
@@ -141,5 +146,7 @@ export default function Header() {
         </div>
       )}
     </header>
+    <MobileCallBar />
+    </>
   );
 }
