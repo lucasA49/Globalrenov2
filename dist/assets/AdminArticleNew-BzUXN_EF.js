@@ -1,0 +1,1 @@
+import{j as r}from"./index-D8mUNvQD.js";import{A as t}from"./AdminArticleForm-DntRFmRr.js";import"./AuthAdminContext-XJSWB-RP.js";import"./index-BCn5QfZZ.js";import"./AdminLayout-DnaEwyhN.js";import"./api-DzWBx7oc.js";import"./eye-CJprw9lw.js";function A(){return r.jsx(t,{})}export{A as default};

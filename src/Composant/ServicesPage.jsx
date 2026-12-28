@@ -79,8 +79,8 @@ const ServiceSection = ({ service, isReversed }) => (
         {service.photo ? (
           <Photo name={service.photo} alt={service.title} sizes="(max-width: 1023px) 100vw, 600px" className="w-full h-full object-cover" />
         ) : (
-          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#4F7A28]/10 to-[#4F7A28]/20">
-            <service.iconFallback className="w-24 h-24 text-[#4F7A28]" strokeWidth={1.5} />
+          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#4A7326]/10 to-[#4A7326]/20">
+            <service.iconFallback className="w-24 h-24 text-[#4A7326]" strokeWidth={1.5} />
           </div>
         )}
       </div>
@@ -91,7 +91,7 @@ const ServiceSection = ({ service, isReversed }) => (
       <ul className="space-y-2">
         {service.checklist.map((item, i) => (
           <li key={i} className="flex items-center space-x-3">
-            <Check className="w-5 h-5 text-[#4F7A28]" />
+            <Check className="w-5 h-5 text-[#4A7326]" />
             <span className="text-gray-700 font-medium">{item}</span>
           </li>
         ))}
@@ -107,11 +107,11 @@ const ServiceSection = ({ service, isReversed }) => (
       <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
         <Link
           to="/contact"
-          className="inline-block bg-[#4F7A28] hover:bg-[#3f621f] text-white px-6 py-3 rounded-md font-semibold transition"
+          className="inline-block bg-[#4A7326] hover:bg-[#3f621f] text-white px-6 py-3 rounded-md font-semibold transition"
         >
           Demander un devis gratuit
         </Link>
-        <Link to={service.page} className="inline-block text-[#4F7A28] font-bold hover:underline">
+        <Link to={service.page} className="inline-block text-[#4A7326] font-bold hover:underline">
           {service.title} : tout savoir →
         </Link>
       </div>
@@ -143,7 +143,7 @@ export default function ServicesPage() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-20">
           <h2 className="text-4xl font-extrabold text-gray-900">NOS SERVICES</h2>
-          <div className="w-24 h-1.5 bg-[#4F7A28] mx-auto mt-4 rounded-full"></div>
+          <div className="w-24 h-1.5 bg-[#4A7326] mx-auto mt-4 rounded-full"></div>
         </div>
 
         <div className="space-y-10">

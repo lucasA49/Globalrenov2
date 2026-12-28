@@ -36,14 +36,14 @@ export default function ServiceDetail({ service }) {
                 <ul className="mt-5 space-y-3">
                   {list.map((item) => (
                     <li key={item} className="flex items-start gap-3 text-gray-700">
-                      <Check className="w-5 h-5 shrink-0 mt-0.5 text-[#4F7A28]" />
+                      <Check className="w-5 h-5 shrink-0 mt-0.5 text-[#4A7326]" />
                       {item}
                     </li>
                   ))}
                 </ul>
               )}
               {link && (
-                <a href={link.href} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block text-[#4F7A28] font-bold hover:underline">
+                <a href={link.href} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block text-[#4A7326] font-bold hover:underline">
                   {link.label} →
                 </a>
               )}
@@ -55,7 +55,7 @@ export default function ServiceDetail({ service }) {
             <ul className="mt-5 space-y-3">
               {SERVICE_PAGES.filter((s) => s.path !== service.path).map((s) => (
                 <li key={s.path}>
-                  <Link to={s.path} className="text-[#4F7A28] font-bold hover:underline">{s.name} →</Link>
+                  <Link to={s.path} className="text-[#4A7326] font-bold hover:underline">{s.name} →</Link>
                 </li>
               ))}
             </ul>

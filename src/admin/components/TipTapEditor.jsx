@@ -15,7 +15,7 @@ const ToolbarBtn = ({ onClick, active, title, children }) => (
     onMouseDown={(e) => { e.preventDefault(); onClick(); }}
     title={title}
     className={`p-2 rounded hover:bg-gray-100 transition-colors cursor-pointer ${
-      active ? 'bg-[#4F7A28] text-white hover:bg-[#3d6020]' : 'text-gray-700'
+      active ? 'bg-[#4A7326] text-white hover:bg-[#3d6020]' : 'text-gray-700'
     }`}
   >
     {children}
@@ -26,7 +26,7 @@ export default function TipTapEditor({ value, onChange }) {
   const editor = useEditor({
     extensions: [
       StarterKit.configure({ link: false }), // Link est configuré juste en dessous
-      Link.configure({ openOnClick: false, HTMLAttributes: { class: 'text-[#4F7A28] underline' } }),
+      Link.configure({ openOnClick: false, HTMLAttributes: { class: 'text-[#4A7326] underline' } }),
       Image.configure({ HTMLAttributes: { class: 'max-w-full rounded-lg my-4' } }),
       Placeholder.configure({ placeholder: 'Rédigez votre article ici...' }),
     ],

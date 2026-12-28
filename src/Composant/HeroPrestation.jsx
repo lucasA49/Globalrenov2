@@ -53,7 +53,7 @@ export default function HeroPrestation() {
 
             <a
               href="tel:+33682312459"
-              className="hidden md:flex items-center gap-2 bg-white text-[#4F7A28] hover:bg-gray-100 px-6 py-3 rounded-md font-semibold transition"
+              className="hidden md:flex items-center gap-2 bg-white text-[#4A7326] hover:bg-gray-100 px-6 py-3 rounded-md font-semibold transition"
             >
               📞 06 82 31 24 59
             </a>

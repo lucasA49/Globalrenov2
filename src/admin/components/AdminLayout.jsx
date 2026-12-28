@@ -40,7 +40,7 @@ export default function AdminLayout({ children }) {
               className={({ isActive }) =>
                 `flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#4F7A28] text-white shadow-sm'
+                    ? 'bg-[#4A7326] text-white shadow-sm'
                     : 'text-white/70 hover:bg-white/10 hover:text-white'
                 }`
               }
@@ -65,7 +65,7 @@ export default function AdminLayout({ children }) {
         {/* Footer sidebar */}
         <div className="px-4 py-4 border-t border-white/10">
           <div className="flex items-center gap-3 px-4 py-3 mb-1">
-            <div className="w-8 h-8 rounded-full bg-[#4F7A28] flex items-center justify-center text-xs font-bold">
+            <div className="w-8 h-8 rounded-full bg-[#4A7326] flex items-center justify-center text-xs font-bold">
               {user?.name?.[0] || 'A'}
             </div>
             <div className="flex-1 min-w-0">

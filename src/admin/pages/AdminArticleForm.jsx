@@ -156,7 +156,7 @@ export default function AdminArticleForm({ articleId }) {
             <button
               onClick={() => handleSubmit(true)}
               disabled={saving}
-              className="px-4 py-2.5 bg-[#4F7A28] text-white rounded-lg text-sm font-medium hover:bg-[#3d6020] cursor-pointer disabled:opacity-60 flex items-center gap-2"
+              className="px-4 py-2.5 bg-[#4A7326] text-white rounded-lg text-sm font-medium hover:bg-[#3d6020] cursor-pointer disabled:opacity-60 flex items-center gap-2"
             >
               <Eye size={16} />
               {isEdit ? (form.published ? 'Mettre à jour' : 'Publier') : 'Publier'}
@@ -180,7 +180,7 @@ export default function AdminArticleForm({ articleId }) {
                   value={form.title}
                   onChange={(e) => set('title', e.target.value)}
                   placeholder="Ex: Comment rénover sa façade à Cholet ?"
-                  className="w-full px-4 py-3 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4F7A28]"
+                  className="w-full px-4 py-3 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4A7326]"
                 />
               </Field>
 
@@ -194,7 +194,7 @@ export default function AdminArticleForm({ articleId }) {
                     value={form.slug}
                     onChange={(e) => set('slug', e.target.value)}
                     disabled={slugLocked && isEdit}
-                    className="flex-1 px-4 py-3 border border-gray-200 rounded-r-lg text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#4F7A28] disabled:bg-gray-50 disabled:text-gray-500"
+                    className="flex-1 px-4 py-3 border border-gray-200 rounded-r-lg text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#4A7326] disabled:bg-gray-50 disabled:text-gray-500"
                   />
                   {isEdit && (
                     <button
@@ -215,7 +215,7 @@ export default function AdminArticleForm({ articleId }) {
                   placeholder="Court résumé de l'article (160-300 caractères)..."
                   maxLength={300}
                   rows={3}
-                  className="w-full px-4 py-3 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4F7A28] resize-none"
+                  className="w-full px-4 py-3 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4A7326] resize-none"
                 />
                 <p className="text-xs text-gray-400 text-right mt-1">{form.excerpt.length}/300</p>
               </Field>
@@ -246,7 +246,7 @@ export default function AdminArticleForm({ articleId }) {
                 <button
                   onClick={() => fileRef.current?.click()}
                   disabled={uploading}
-                  className="w-full h-32 border-2 border-dashed border-gray-200 rounded-lg flex flex-col items-center justify-center gap-2 hover:border-[#4F7A28] hover:bg-green-50/50 transition-colors cursor-pointer disabled:opacity-60"
+                  className="w-full h-32 border-2 border-dashed border-gray-200 rounded-lg flex flex-col items-center justify-center gap-2 hover:border-[#4A7326] hover:bg-green-50/50 transition-colors cursor-pointer disabled:opacity-60"
                 >
                   <Upload size={20} className="text-gray-400" />
                   <span className="text-sm text-gray-500">{uploading ? 'Upload...' : 'Cliquer pour uploader'}</span>
@@ -261,7 +261,7 @@ export default function AdminArticleForm({ articleId }) {
                   value={form.imageAlt}
                   onChange={(e) => set('imageAlt', e.target.value)}
                   placeholder="Texte ALT de l'image"
-                  className="mt-3 w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4F7A28]"
+                  className="mt-3 w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4A7326]"
                 />
               )}
             </div>
@@ -276,7 +276,7 @@ export default function AdminArticleForm({ articleId }) {
                   value={form.metaTitle}
                   onChange={(e) => set('metaTitle', e.target.value)}
                   maxLength={70}
-                  className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4F7A28]"
+                  className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4A7326]"
                 />
                 <div className={`text-xs text-right mt-1 ${form.metaTitle.length > 60 ? 'text-orange-500' : 'text-gray-400'}`}>
                   {form.metaTitle.length}/70
@@ -289,7 +289,7 @@ export default function AdminArticleForm({ articleId }) {
                   onChange={(e) => set('metaDescription', e.target.value)}
                   maxLength={160}
                   rows={3}
-                  className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4F7A28] resize-none"
+                  className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4A7326] resize-none"
                 />
                 <div className={`text-xs text-right mt-1 ${form.metaDescription.length > 140 ? 'text-orange-500' : 'text-gray-400'}`}>
                   {form.metaDescription.length}/160
@@ -315,7 +315,7 @@ export default function AdminArticleForm({ articleId }) {
                   onChange={(e) => setKeywordInput(e.target.value)}
                   onKeyDown={addKeyword}
                   placeholder="Tapez un mot-clé + Entrée"
-                  className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4F7A28]"
+                  className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4A7326]"
                 />
               </div>
             </div>
@@ -328,7 +328,7 @@ export default function AdminArticleForm({ articleId }) {
                 <select
                   value={form.category}
                   onChange={(e) => set('category', e.target.value)}
-                  className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4F7A28] cursor-pointer"
+                  className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4A7326] cursor-pointer"
                 >
                   {CATEGORIES.map((c) => (
                     <option key={c.value} value={c.value}>{c.label}</option>
@@ -348,7 +348,7 @@ export default function AdminArticleForm({ articleId }) {
                       onClick={() => toggleCity(city)}
                       className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
                         form.cityTags.includes(city)
-                          ? 'bg-[#4F7A28] text-white'
+                          ? 'bg-[#4A7326] text-white'
                           : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                       }`}
                     >
@@ -370,7 +370,7 @@ export default function AdminArticleForm({ articleId }) {
                     onChange={(e) => set('published', e.target.checked)}
                     className="sr-only"
                   />
-                  <div className={`w-11 h-6 rounded-full transition-colors ${form.published ? 'bg-[#4F7A28]' : 'bg-gray-200'}`}>
+                  <div className={`w-11 h-6 rounded-full transition-colors ${form.published ? 'bg-[#4A7326]' : 'bg-gray-200'}`}>
                     <div className={`w-5 h-5 bg-white rounded-full shadow transition-transform absolute top-0.5 ${form.published ? 'translate-x-5.5' : 'translate-x-0.5'}`} />
                   </div>
                 </div>

@@ -69,10 +69,10 @@ export default function AgencePlabennec() {
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900">Nos travaux à Plabennec</h2>
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
               {SERVICE_PAGES.map((s) => (
-                <Link key={s.path} to={s.path} className="block bg-gray-50 rounded-2xl border border-gray-100 p-6 hover:border-[#4F7A28] transition">
+                <Link key={s.path} to={s.path} className="block bg-gray-50 rounded-2xl border border-gray-100 p-6 hover:border-[#4A7326] transition">
                   <h3 className="text-lg font-bold text-gray-900">{s.name}</h3>
                   <p className="mt-2 text-gray-600">{TRAVAUX[s.path]}</p>
-                  <span className="mt-3 inline-block text-[#4F7A28] font-bold">En savoir plus →</span>
+                  <span className="mt-3 inline-block text-[#4A7326] font-bold">En savoir plus →</span>
                 </Link>
               ))}
             </div>
@@ -98,7 +98,7 @@ export default function AgencePlabennec() {
               href="https://ville-plabennec.fr/wp-content/uploads/2025/02/Guide-coloration-Plabennec-V2.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-block text-[#4F7A28] font-bold hover:underline"
+              className="mt-5 inline-block text-[#4A7326] font-bold hover:underline"
             >
               Lire le guide de coloration de Plabennec (PDF) →
             </a>
@@ -108,7 +108,7 @@ export default function AgencePlabennec() {
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900">Communes desservies</h2>
             <ul className="mt-5 flex flex-wrap gap-2">
               {PLABENNEC.areaServed.map((ville) => (
-                <li key={ville} className="bg-[#4F7A28]/10 text-[#3d6020] rounded-full px-4 py-1.5 text-sm font-medium">{ville}</li>
+                <li key={ville} className="bg-[#4A7326]/10 text-[#3d6020] rounded-full px-4 py-1.5 text-sm font-medium">{ville}</li>
               ))}
             </ul>
           </section>
@@ -124,7 +124,7 @@ export default function AgencePlabennec() {
               href={PLABENNEC.googleBusinessUrl || mapsUrl(a)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 text-[#4F7A28] font-bold hover:underline"
+              className="mt-4 inline-flex items-center gap-2 text-[#4A7326] font-bold hover:underline"
             >
               <MapPin className="w-5 h-5" /> Voir l'itinéraire sur Google Maps
             </a>
