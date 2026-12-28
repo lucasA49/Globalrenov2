@@ -51,6 +51,14 @@ db.ready = client.batch([
     created_at       TEXT DEFAULT (datetime('now')),
     updated_at       TEXT DEFAULT (datetime('now'))
   )`,
+  `CREATE TABLE IF NOT EXISTS stats (
+    day    TEXT NOT NULL,
+    event  TEXT NOT NULL,
+    page   TEXT NOT NULL,
+    source TEXT NOT NULL,
+    count  INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (day, event, page, source)
+  )`,
 ], 'write').then(() => {
   console.log('✅ Base prête —', process.env.TURSO_DATABASE_URL ? 'Turso' : localFile);
 });

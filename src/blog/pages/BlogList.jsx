@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { api } from '../../lib/api';
 import { clearBlogData, peekBlogData } from '../../lib/blogData';
@@ -165,12 +165,12 @@ export default function BlogList() {
             <p className="text-white/90 mb-6">
               Devis gratuit et sans engagement pour vos projets de rénovation — toiture, façade, isolation, peinture.
             </p>
-            <a
-              href="/contact"
+            <Link
+              to="/contact"
               className="inline-block px-8 py-3.5 bg-white text-[#4A7326] font-bold rounded-xl hover:bg-gray-50 transition-colors cursor-pointer"
             >
               Demander un devis gratuit
-            </a>
+            </Link>
           </div>
         </div>
       </main>

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthAdminContext';
 import AdminLayout from '../components/AdminLayout';
+import ContactStats from '../components/ContactStats';
 import { FileText, Eye, Edit2, PlusCircle, Clock } from 'lucide-react';
 
 function StatCard({ label, value, icon: Icon, color }) {
@@ -39,7 +40,7 @@ export default function AdminDashboard() {
         <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="text-2xl font-bold text-gray-900">Tableau de bord</h1>
-            <p className="text-gray-500 text-sm mt-1">Gérez le contenu de votre blog</p>
+            <p className="text-gray-500 text-sm mt-1">Vos contacts et votre blog</p>
           </div>
           <Link
             to="/admin/articles/new"
@@ -49,6 +50,8 @@ export default function AdminDashboard() {
             Nouvel article
           </Link>
         </div>
+
+        <ContactStats />
 
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">

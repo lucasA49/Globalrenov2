@@ -1,270 +1,259 @@
-import React, { useState } from 'react';
-import { Send, User, Mail, MapPin, Phone, MessageSquare, Tag } from 'lucide-react';
-import { BUSINESS } from '../lib/business';
+import { useEffect, useRef, useState } from 'react';
+import { Check, CircleCheck, Clock, CloudRain, Home, Layers, MessageSquare, PaintRoller, Phone, Send, ShieldCheck, Thermometer } from 'lucide-react';
+import { BUSINESS, HOURS } from '../lib/business';
+import { getPreviousPage, track } from '../lib/stats';
 
-const ContactForm = () => {
-  // État pour gérer les données du formulaire
-  const [formData, setFormData] = useState({
-    nom: '',
-    email: '',
-    telephone: '',
-    ville: '',
-    sujet: '',
-    message: ''
-  });
+// `sujet` est le texte reçu dans l'email. `page` : présélection quand on vient de cette page.
+const PROJETS = [
+  { sujet: 'Devis – Isolation extérieure', label: 'Isolation extérieure', icon: Thermometer, page: '/isolation-thermique-exterieure' },
+  { sujet: 'Devis – Façade', label: 'Façade', icon: Home, page: '/ravalement-facade' },
+  { sujet: 'Devis – Toiture', label: 'Toiture', icon: CloudRain, page: '/couverture-toiture' },
+  { sujet: 'Devis – Peinture', label: 'Peinture', icon: PaintRoller, page: '/peinture-interieure-exterieure' },
+  { sujet: 'Devis – Plusieurs travaux', label: 'Plusieurs travaux', icon: Layers },
+  { sujet: 'Autre demande', label: 'Autre demande', icon: MessageSquare },
+];
 
-  // État pour gérer l'envoi
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState(null); // 'success' | 'error' | null
+const ETAPES = [
+  { titre: 'On vous rappelle', texte: 'Sous 24h les jours ouvrés, pour comprendre votre projet.' },
+  { titre: 'On vient voir sur place', texte: 'Visite gratuite, sans engagement.' },
+  { titre: 'Vous recevez un devis détaillé', texte: 'Clair et chiffré, avec les aides possibles.' },
+];
 
-  // Gestion des changements dans les champs
+const VIDE = { nom: '', email: '', telephone: '', ville: '', sujet: '', message: '' };
+
+const labelClass = 'block text-sm font-medium text-gray-700 mb-2';
+const inputClass = 'w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-300 text-gray-900 placeholder-gray-500 transition focus:bg-white focus:border-[#1F7A5A] focus:ring-2 focus:ring-[#1F7A5A]/20 outline-none';
+
+const Etapes = () => (
+  <ol className="space-y-5">
+    {ETAPES.map(({ titre, texte }, i) => (
+      <li key={titre} className="flex gap-4">
+        <span className="shrink-0 w-8 h-8 rounded-full bg-[#4A7326] text-white font-bold flex items-center justify-center">{i + 1}</span>
+        <div>
+          <p className="font-bold text-gray-900">{titre}</p>
+          <p className="text-sm text-gray-600">{texte}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+);
+
+const messageComplet = ({ ville, telephone, email, message }) => [
+  ville && `Ville du chantier : ${ville}`,
+  !email && `Pas d'email donné : rappeler au ${telephone}`,
+  message.trim() || 'Pas de message.',
+].filter(Boolean).join('\n\n');
+
+// Si l'envoi échoue, le visiteur peut envoyer la même demande depuis sa messagerie.
+const mailtoSecours = (d) => {
+  const corps = [`Nom : ${d.nom}`, d.telephone && `Téléphone : ${d.telephone}`, messageComplet(d)].filter(Boolean).join('\n');
+  return `mailto:${BUSINESS.email}?subject=${encodeURIComponent(d.sujet)}&body=${encodeURIComponent(corps)}`;
+};
+
+export default function ContactForm() {
+  const [formData, setFormData] = useState(() => ({
+    ...VIDE,
+    sujet: PROJETS.find((p) => p.page && p.page === getPreviousPage())?.sujet || '',
+  }));
+  const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'success' | 'error'
+  const started = useRef(false);
+  const successRef = useRef(null);
+
+  // Sur mobile, la confirmation serait hors de l'écran : on y amène le visiteur.
+  useEffect(() => {
+    if (status !== 'success') return;
+    successRef.current.focus({ preventScroll: true });
+    successRef.current.scrollIntoView({ block: 'center' });
+  }, [status]);
+
   const handleChange = (e) => {
+    if (!started.current) {
+      started.current = true;
+      track('formulaire');
+    }
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // Gestion de la soumission du formulaire
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitStatus(null);
+    setStatus('sending');
 
-    // 2. Configuration EmailJS
-    const serviceID = 'service_9kofzwn';   // Remplace par ton Service ID
-    const templateID = 'template_t2h9wro'; // Remplace par ton Template ID
-    const publicKey = '2-rIsdkp_jIJdCDjy';   // Remplace par ta Public Key
-
-    // Préparation des variables pour le template
-    // Les clés ici (nom, email, etc.) doivent correspondre aux {{variables}} dans ton template EmailJS
+    // Les clés doivent correspondre aux {{variables}} du modèle EmailJS.
     const templateParams = {
       full_name: formData.nom,
-      email: formData.email,
-      phone_number: formData.telephone,
+      // Sans email du client, on met le nôtre : l'adresse de réponse reste valide.
+      email: formData.email || BUSINESS.email,
+      phone_number: formData.telephone || 'Non donné',
       subject: formData.sujet,
-      // La ville est ajoutée au message : le modèle EmailJS n'a pas de champ dédié
-      message_content: formData.ville
-        ? `Ville du chantier : ${formData.ville}\n\n${formData.message}`
-        : formData.message,
+      message_content: messageComplet(formData),
     };
 
-    // 3. Envoi via EmailJS (chargé seulement au moment de l'envoi)
     try {
+      // Chargé seulement au moment de l'envoi
       const { default: emailjs } = await import('@emailjs/browser');
-      await emailjs.send(serviceID, templateID, templateParams, publicKey);
-      setSubmitStatus('success');
-      setFormData({ nom: '', email: '', telephone: '', ville: '', sujet: '', message: '' });
+      await emailjs.send('service_9kofzwn', 'template_t2h9wro', templateParams, '2-rIsdkp_jIJdCDjy');
+      track(formData.sujet.startsWith('Devis') ? 'devis' : 'message');
+      setStatus('success');
     } catch (err) {
       console.error('Envoi du formulaire impossible', err);
-      setSubmitStatus('error');
-    } finally {
-      setIsSubmitting(false);
+      track('echec');
+      setStatus('error');
     }
   };
 
-  // Classes Tailwind réutilisables
-  const labelClass = "flex items-center gap-2 text-sm font-medium text-gray-700 mb-2";
-  const inputWrapperClass = "relative";
-  const inputClass = "w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-300 text-gray-900 placeholder-gray-500 transition-all duration-200 ease-in-out focus:bg-white focus:border-[#1F7A5A] focus:ring-2 focus:ring-[#1F7A5A]/20 outline-none";
+  const sending = status === 'sending';
+  const autreDemande = formData.sujet === 'Autre demande';
 
   return (
-    <section className="py-16 bg-white">
-      <div className="max-w-4xl mt-12 md:mt-16 mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* En-tête */}
-        <div className="text-center mb-12">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Parlons de votre projet
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Remplissez le formulaire ci-dessous et notre équipe d'experts vous recontactera sous 24h pour discuter de vos besoins en rénovation.
-          </p>
+    <section className="pt-28 pb-16 bg-white">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-8 md:mb-12">
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-900">Demandez votre devis gratuit</h1>
+          <p className="mt-4 text-lg text-gray-600">Sans engagement. Réponse sous 24h les jours ouvrés.</p>
           <a
             href={`tel:${BUSINESS.telephone}`}
-            className="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-md border-2 border-[#4A7326] text-[#4A7326] font-bold hover:bg-[#4A7326] hover:text-white transition"
+            className="lg:hidden inline-flex items-center gap-2 mt-5 px-6 py-3 rounded-md border-2 border-[#4A7326] text-[#4A7326] font-bold hover:bg-[#4A7326] hover:text-white transition"
           >
             <Phone className="w-5 h-5" aria-hidden="true" /> Plus rapide ? {BUSINESS.telephoneDisplay}
           </a>
         </div>
 
-        {/* Carte du formulaire */}
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-6 md:p-10">
-          
-          {/* Messages de succès/erreur */}
-          {submitStatus === 'success' && (
-            <div role="status" className="mb-8 p-4 bg-green-50 border-l-4 border-[#1F7A5A] text-green-800 rounded-r-lg">
-              <p className="font-medium">Message envoyé avec succès !</p>
-              <p className="text-sm">Merci de nous avoir contactés, nous revenons vers vous sous 24h.</p>
-            </div>
-          )}
-          {submitStatus === 'error' && (
-            <div role="alert" className="mb-8 p-4 bg-red-50 border-l-4 border-red-500 text-red-800 rounded-r-lg">
-              <p className="font-medium">Une erreur est survenue.</p>
-              <p className="text-sm">Veuillez vérifier votre connexion ou nous appeler au{" "}
-                <a href={`tel:${BUSINESS.telephone}`} className="font-bold underline">{BUSINESS.telephoneDisplay}</a>.
-              </p>
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            
-            {/* Champ Nom */}
-            <div className="md:col-span-1">
-              <label htmlFor="nom" className={labelClass}>
-                <User className="w-4 h-4 text-[#1F7A5A]" /> Nom complet *
-              </label>
-              <div className={inputWrapperClass}>
-                <input
-                  type="text"
-                  id="nom"
-                  name="nom"
-                  autoComplete="name"
-                  required
-                  value={formData.nom}
-                  onChange={handleChange}
-                  placeholder="Jean Dupont"
-                  className={inputClass}
-                />
+        <div className="grid lg:grid-cols-[1fr_340px] gap-8 items-start">
+          <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-5 md:p-10">
+            {status === 'success' ? (
+              <div ref={successRef} tabIndex={-1} role="status" className="outline-none">
+                <CircleCheck className="w-14 h-14 text-[#1F7A5A]" aria-hidden="true" />
+                <h2 className="mt-4 text-2xl font-bold text-gray-900">Votre demande est bien envoyée</h2>
+                <p className="mt-2 mb-8 text-gray-600">
+                  Merci {formData.nom}. Une urgence ? Appelez-nous au{' '}
+                  <a href={`tel:${BUSINESS.telephone}`} className="font-bold text-[#4A7326] underline">{BUSINESS.telephoneDisplay}</a>.
+                </p>
+                {!autreDemande && <Etapes />}
               </div>
-            </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <fieldset>
+                  <legend className="text-lg font-bold text-gray-900 mb-3">Quels travaux ? *</legend>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    {PROJETS.map(({ sujet, label, icon: Icon }) => (
+                      <label
+                        key={sujet}
+                        className="relative flex items-center gap-2 min-h-14 px-3 py-2 rounded-lg border-2 border-gray-200 text-sm font-semibold text-gray-800 cursor-pointer transition hover:border-[#1F7A5A] has-checked:border-[#1F7A5A] has-checked:bg-[#1F7A5A]/10 has-focus-visible:ring-4 has-focus-visible:ring-[#1F7A5A]/30"
+                      >
+                        <input
+                          type="radio"
+                          name="sujet"
+                          value={sujet}
+                          required
+                          checked={formData.sujet === sujet}
+                          onChange={handleChange}
+                          className="sr-only"
+                        />
+                        <Icon className="w-5 h-5 shrink-0 text-[#1F7A5A]" aria-hidden="true" />
+                        {label}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
 
-            {/* Champ Email */}
-            <div className="md:col-span-1">
-              <label htmlFor="email" className={labelClass}>
-                <Mail className="w-4 h-4 text-[#1F7A5A]" /> Adresse Email *
-              </label>
-              <div className={inputWrapperClass}>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  autoComplete="email"
-                  required
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="global.reno@example.com"
-                  className={inputClass}
-                />
-              </div>
-            </div>
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <label htmlFor="nom" className={labelClass}>Votre nom *</label>
+                    <input type="text" id="nom" name="nom" autoComplete="name" required value={formData.nom} onChange={handleChange} className={inputClass} />
+                  </div>
+                  <div>
+                    <label htmlFor="ville" className={labelClass}>Ville du chantier</label>
+                    <input type="text" id="ville" name="ville" autoComplete="address-level2" value={formData.ville} onChange={handleChange} className={inputClass} />
+                  </div>
+                </div>
 
-            {/* Champ Téléphone */}
-            <div className="md:col-span-1">
-              <label htmlFor="telephone" className={labelClass}>
-                <Phone className="w-4 h-4 text-[#1F7A5A]" /> Téléphone
-              </label>
-              <div className={inputWrapperClass}>
-                <input
-                  type="tel"
-                  id="telephone"
-                  name="telephone"
-                  autoComplete="tel"
-                  value={formData.telephone}
-                  onChange={handleChange}
-                  placeholder="06 12 34 56 78"
-                  className={inputClass}
-                />
-              </div>
-            </div>
+                <fieldset>
+                  <legend className="text-sm text-gray-600 mb-3">Pour vous répondre, un téléphone <strong>ou</strong> un email suffit *</legend>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label htmlFor="telephone" className={labelClass}>Téléphone</label>
+                      <input
+                        type="tel"
+                        id="telephone"
+                        name="telephone"
+                        autoComplete="tel"
+                        pattern="[+0-9 .\(\)\-]{10,20}"
+                        title="Numéro à 10 chiffres, par exemple 06 12 34 56 78"
+                        required={!formData.email}
+                        value={formData.telephone}
+                        onChange={handleChange}
+                        className={inputClass}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="email" className={labelClass}>Email</label>
+                      <input type="email" id="email" name="email" autoComplete="email" required={!formData.telephone} value={formData.email} onChange={handleChange} className={inputClass} />
+                    </div>
+                  </div>
+                </fieldset>
 
-            {/* Champ Ville */}
-            <div className="md:col-span-1">
-              <label htmlFor="ville" className={labelClass}>
-                <MapPin className="w-4 h-4 text-[#1F7A5A]" /> Ville du chantier
-              </label>
-              <div className={inputWrapperClass}>
-                <input
-                  type="text"
-                  id="ville"
-                  name="ville"
-                  autoComplete="address-level2"
-                  value={formData.ville}
-                  onChange={handleChange}
-                  placeholder="Cholet"
-                  className={inputClass}
-                />
-              </div>
-            </div>
+                <div>
+                  <label htmlFor="message" className={labelClass}>
+                    {autreDemande ? 'Votre message *' : 'Quelques mots sur votre projet (facultatif)'}
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="3"
+                    required={autreDemande}
+                    value={formData.message}
+                    onChange={handleChange}
+                    placeholder={autreDemande ? '' : 'Surface, état actuel, date souhaitée…'}
+                    className={`${inputClass} resize-y min-h-[96px]`}
+                  />
+                </div>
 
-            {/* Champ Sujet */}
-            <div className="md:col-span-2">
-              <label htmlFor="sujet" className={labelClass}>
-                <Tag className="w-4 h-4 text-[#1F7A5A]" /> Votre projet *
-              </label>
-              <div className={inputWrapperClass}>
-                <select
-                  id="sujet"
-                  name="sujet"
-                  required
-                  value={formData.sujet}
-                  onChange={handleChange}
-                  className={`${inputClass} appearance-none cursor-pointer`}
-                  style={{ backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`, backgroundPosition: `right 1rem center`, backgroundRepeat: `no-repeat`, backgroundSize: `1.5em 1.5em`}}
-                >
-                  <option value="" disabled>Choisissez le type de travaux</option>
-                  <optgroup label="Devis gratuit">
-                    <option value="Devis – Isolation extérieure">Isolation thermique extérieure</option>
-                    <option value="Devis – Façade">Ravalement et enduit de façade</option>
-                    <option value="Devis – Toiture">Couverture et toiture</option>
-                    <option value="Devis – Peinture">Peinture intérieure ou extérieure</option>
-                    <option value="Devis – Plusieurs travaux">Plusieurs types de travaux</option>
-                  </optgroup>
-                  <option value="Information">Demande d'information</option>
-                  <option value="Partenariat">Proposition de partenariat</option>
-                  <option value="Autre">Autre</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Champ Message */}
-            <div className="md:col-span-2">
-              <label htmlFor="message" className={labelClass}>
-                <MessageSquare className="w-4 h-4 text-[#1F7A5A]" /> Votre message *
-              </label>
-              <div className={inputWrapperClass}>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows="5"
-                  required
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="Décrivez votre projet en quelques lignes..."
-                  className={`${inputClass} resize-y min-h-[120px]`}
-                ></textarea>
-              </div>
-            </div>
-
-            {/* Bouton */}
-            <div className="md:col-span-2 mt-4">
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className={`w-full md:w-auto md:min-w-[200px] flex items-center justify-center gap-2 px-8 py-4 font-bold text-white rounded-lg shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 focus:ring-4 focus:ring-[#1F7A5A]/30 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none
-                  ${isSubmitting ? 'bg-gray-400' : 'bg-[#1F7A5A] hover:bg-[#166A4C] hover:shadow-xl'}`}
-              >
-                {isSubmitting ? (
-                  <>
-                    <svg className="animate-spin -ml-1 mr-2 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                    Envoi en cours...
-                  </>
-                ) : (
-                  <>
-                    Envoyer le message <Send className="w-5 h-5" />
-                  </>
+                {status === 'error' && (
+                  <div role="alert" className="p-4 bg-red-50 border-l-4 border-red-500 text-red-800 rounded-r-lg">
+                    <p className="font-medium">Votre demande n'est pas partie.</p>
+                    <p className="text-sm mt-1">
+                      Réessayez, <a href={mailtoSecours(formData)} className="font-bold underline">envoyez-la par email</a> ou appelez-nous au{' '}
+                      <a href={`tel:${BUSINESS.telephone}`} className="font-bold underline">{BUSINESS.telephoneDisplay}</a>.
+                    </p>
+                  </div>
                 )}
-              </button>
-              <p className="text-xs text-gray-500 mt-4 text-center md:text-left">
-                En soumettant ce formulaire, vous acceptez que les informations saisies soient exploitées dans le cadre de votre demande.
-              </p>
-            </div>
 
-          </form>
+                <div>
+                  <button
+                    type="submit"
+                    disabled={sending}
+                    className="w-full flex items-center justify-center gap-2 px-8 py-4 font-bold text-white rounded-lg shadow-lg transition bg-[#1F7A5A] hover:bg-[#166A4C] focus-visible:ring-4 focus-visible:ring-[#1F7A5A]/30 disabled:bg-gray-500 disabled:cursor-not-allowed"
+                  >
+                    {sending ? 'Envoi en cours…' : (
+                      <>{autreDemande ? 'Envoyer mon message' : 'Demander mon devis gratuit'} <Send className="w-5 h-5" aria-hidden="true" /></>
+                    )}
+                  </button>
+                  <p className="text-xs text-gray-600 mt-3 text-center">
+                    Vos informations servent uniquement à traiter votre demande.
+                  </p>
+                </div>
+              </form>
+            )}
+          </div>
+
+          <aside className="space-y-6">
+            {status !== 'success' && (
+              <div className="bg-gray-50 rounded-2xl border border-gray-100 p-6">
+                <h2 className="text-lg font-bold text-gray-900 mb-5">Et ensuite ?</h2>
+                <Etapes />
+              </div>
+            )}
+            <div className="bg-gray-50 rounded-2xl border border-gray-100 p-6 space-y-3 text-gray-700">
+              <p className="flex gap-3"><ShieldCheck className="w-5 h-5 shrink-0 mt-0.5 text-[#4A7326]" aria-hidden="true" /> Garantie décennale</p>
+              <p className="flex gap-3"><Check className="w-5 h-5 shrink-0 mt-0.5 text-[#4A7326]" aria-hidden="true" /> Devis gratuit et sans engagement</p>
+              <p className="flex gap-3"><Clock className="w-5 h-5 shrink-0 mt-0.5 text-[#4A7326]" aria-hidden="true" /> {HOURS.text}</p>
+              <a href={`tel:${BUSINESS.telephone}`} className="hidden lg:flex items-center justify-center gap-2 mt-5 px-4 py-3 rounded-md bg-[#4A7326] text-white font-bold hover:bg-[#3f621f] transition">
+                <Phone className="w-5 h-5" aria-hidden="true" /> {BUSINESS.telephoneDisplay}
+              </a>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
   );
-};
-
-export default ContactForm;
+}

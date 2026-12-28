@@ -66,11 +66,20 @@ const MentionsLegales = () => {
             de rectification et de suppression des informations vous concernant. Pour exercer ce droit, 
             veuillez nous contacter par email à l'adresse indiquée dans la section 1.
           </p>
+          <p className="mt-4">
+            <strong>Formulaire de contact :</strong> les informations saisies servent uniquement à traiter votre demande.
+            Elles nous sont transmises par email au moyen du service EmailJS.
+          </p>
+          <p className="mt-4">
+            <strong>Mesure d'audience :</strong> le site compte le nombre de visites, de clics sur le téléphone et
+            de demandes envoyées, par jour, par page et par provenance (moteur de recherche, réseau social…). Ces compteurs
+            restent sur notre site, ne contiennent aucune donnée permettant de vous identifier et n'utilisent aucun cookie.
+          </p>
         </section>
       </div>
 
       <p className="text-xs text-center text-gray-500 mt-12">
-        Dernière mise à jour : {new Date().toLocaleDateString('fr-FR')}
+        Dernière mise à jour : 28/12/2026
       </p>
     </div>
   );
