@@ -89,7 +89,7 @@ const ContactSection = () => {
                 <div>
                   <p className="text-sm font-semibold text-gray-700">Zone d'intervention :</p>
                   <p className="text-sm font-normal text-gray-600">
-                    Cholet, Mazières-en-Mauges, Chemillé-en-Anjou, Beaupréau-en-Mauges, Mortagne-sur-Sèvre et tout le Maine-et-Loire
+                    Cholet, Mazières-en-Mauges, Chemillé-en-Anjou, Beaupréau-en-Mauges, Mortagne-sur-Sèvre et tout le Maine-et-Loire ; Plabennec, Pays des Abers et Brest
                   </p>
                 </div>
               </div>
@@ -103,4 +103,4 @@ const ContactSection = () => {
   );
 };
 
-export default ContactSection;
+export default ContactSection;

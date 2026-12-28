@@ -9,12 +9,17 @@ import Contact from "./Pages/Contact";
 import Services from "./Pages/Services";
 import Realisation from "./Pages/Realisation";
 import Cgv from "./Pages/Cgv";
+import AgencePlabennec from "./Pages/AgencePlabennec";
+import ServiceDetail from "./Pages/ServiceDetail";
+import { SERVICE_PAGES } from "./lib/services";
 
 export { businessSchema } from "./lib/business";
 
 export const routes = {
   "/": Home,
   "/services": Services,
+  ...Object.fromEntries(SERVICE_PAGES.map((s) => [s.path, () => <ServiceDetail service={s} />])),
+  "/agence-plabennec": AgencePlabennec,
   "/realisations": Realisation,
   "/contact": Contact,
   "/mentions-legales": Cgv,

@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { GOOGLE_BUSINESS_URL } from "../lib/business";
+import { GOOGLE_BUSINESS_URL, PLABENNEC } from "../lib/business";
 
 export default function Footer() {
   return (
@@ -22,16 +22,24 @@ Entreprise spécialisée en rénovation, toiture, peinture, ravalement de façad
           <h4 className="font-semibold mb-4">Prestations</h4>
           <ul className="space-y-2 text-sm text-white/90">
             <li>
+              <NavLink to="/peinture-interieure-exterieure" className="hover:underline">
                 Peinture intérieure & extérieure
+              </NavLink>
             </li>
             <li>
+              <NavLink to="/ravalement-facade" className="hover:underline">
                 Ravalement & enduit de façade
+              </NavLink>
             </li>
             <li>
+              <NavLink to="/isolation-thermique-exterieure" className="hover:underline">
                 Isolation thermique extérieure
+              </NavLink>
             </li>
             <li>
+              <NavLink to="/couverture-toiture" className="hover:underline">
                 Couverture & toiture
+              </NavLink>
             </li>
           </ul>
         </div>
@@ -67,7 +75,14 @@ Entreprise spécialisée en rénovation, toiture, peinture, ravalement de façad
         <div>
           <h4 className="font-semibold mb-4">Contact</h4>
           <ul className="space-y-2 text-sm text-white/90">
-            <li>📍 20 Rue du Champ Blanc, 49280 Mazières-en-Mauges</li>
+            <li>📍 Près de Cholet : 20 Rue du Champ Blanc, 49280 Mazières-en-Mauges</li>
+            <li>
+              📍{" "}
+              <NavLink to={PLABENNEC.path} className="hover:underline">
+                Agence de Plabennec
+              </NavLink>{" "}
+              : {PLABENNEC.address.street}, {PLABENNEC.address.postalCode} {PLABENNEC.address.city}
+            </li>
             <li>
               📞{" "}
               <a href="tel:+33682312459" className="hover:underline">
@@ -91,7 +106,8 @@ Entreprise spécialisée en rénovation, toiture, peinture, ravalement de façad
             <li className="pt-3 text-xs">
               Intervention à Cholet, Mazières-en-Mauges, Le May-sur-Èvre, La Séguinière,
               Chemillé-en-Anjou, Beaupréau-en-Mauges, Mortagne-sur-Sèvre et dans toute
-              Cholet Agglomération et le Maine-et-Loire, pour les particuliers et les professionnels.
+              Cholet Agglomération et le Maine-et-Loire, ainsi qu'à Plabennec, dans le Pays des Abers et
+              autour de Brest, pour les particuliers et les professionnels.
             </li>
           </ul>
         </div>

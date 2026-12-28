@@ -170,7 +170,7 @@ export default function BlogArticle() {
                 Zone d'intervention
               </p>
               <p className="text-gray-600 text-sm">
-                Global Réno intervient à {article.cityTags.join(', ')} et dans tout le Maine-et-Loire.
+                Global Réno intervient à {article.cityTags.join(', ')} et dans les communes voisines.
               </p>
             </div>
           )}
@@ -191,7 +191,7 @@ export default function BlogArticle() {
           <div className="mt-12 p-8 bg-gradient-to-r from-[#4F7A28] to-[#3d6020] rounded-2xl text-white text-center">
             <h2 className="text-xl font-bold mb-2">Besoin d'un devis gratuit ?</h2>
             <p className="text-white/80 mb-5 text-sm">
-              Toiture, façade, isolation — nous intervenons à Cholet et dans tout le Maine-et-Loire.
+              Toiture, façade, isolation — nous intervenons autour de Cholet (49) et de Plabennec (29).
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link

@@ -90,6 +90,11 @@ app.get('/sitemap.xml', async (_req, res) => {
   const staticPages = [
     { loc: `${SITE}/`, priority: '1.0', changefreq: 'weekly' },
     { loc: `${SITE}/services`, priority: '0.8', changefreq: 'monthly' },
+    { loc: `${SITE}/agence-plabennec`, priority: '0.9', changefreq: 'monthly' },
+    { loc: `${SITE}/isolation-thermique-exterieure`, priority: '0.9', changefreq: 'monthly' },
+    { loc: `${SITE}/ravalement-facade`, priority: '0.9', changefreq: 'monthly' },
+    { loc: `${SITE}/couverture-toiture`, priority: '0.9', changefreq: 'monthly' },
+    { loc: `${SITE}/peinture-interieure-exterieure`, priority: '0.9', changefreq: 'monthly' },
     { loc: `${SITE}/realisations`, priority: '0.8', changefreq: 'monthly' },
     { loc: `${SITE}/contact`, priority: '0.7', changefreq: 'yearly' },
     { loc: `${SITE}/blog`, priority: '0.9', changefreq: 'daily' },
@@ -126,7 +131,12 @@ app.get('/sitemap.xml', async (_req, res) => {
 if (hasDist) {
   // extensions: /services sert services.html (page prérendue pour le GEO)
   app.use(express.static(distPath, { extensions: ['html'] }));
-  app.get('*', (_req, res) => res.sendFile(path.join(distPath, 'spa.html')));
+  // Seuls le blog et l'admin passent par la coquille SPA : toute autre URL est
+  // inconnue et renvoie un vrai code 404 (sinon Google y voit des « soft 404 »).
+  app.get('*', (req, res) => {
+    if (!/^\/(blog|admin)(\/|$)/.test(req.path)) res.status(404);
+    res.sendFile(path.join(distPath, 'spa.html'));
+  });
 }
 
 const PORT = process.env.PORT || 5001;
