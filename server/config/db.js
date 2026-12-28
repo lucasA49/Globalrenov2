@@ -51,6 +51,18 @@ db.ready = client.batch([
     created_at       TEXT DEFAULT (datetime('now')),
     updated_at       TEXT DEFAULT (datetime('now'))
   )`,
+  `CREATE TABLE IF NOT EXISTS leads (
+    id         TEXT PRIMARY KEY,
+    nom        TEXT NOT NULL,
+    email      TEXT NOT NULL DEFAULT '',
+    telephone  TEXT NOT NULL DEFAULT '',
+    ville      TEXT NOT NULL DEFAULT '',
+    sujet      TEXT NOT NULL,
+    message    TEXT NOT NULL DEFAULT '',
+    email_sent INTEGER NOT NULL DEFAULT 0,
+    done       INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
   `CREATE TABLE IF NOT EXISTS stats (
     day    TEXT NOT NULL,
     event  TEXT NOT NULL,

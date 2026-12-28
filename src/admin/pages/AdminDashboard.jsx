@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthAdminContext';
 import AdminLayout from '../components/AdminLayout';
 import ContactStats from '../components/ContactStats';
+import Demandes from '../components/Demandes';
 import { FileText, Eye, Edit2, PlusCircle, Clock } from 'lucide-react';
 
 function StatCard({ label, value, icon: Icon, color }) {
@@ -51,6 +52,7 @@ export default function AdminDashboard() {
           </Link>
         </div>
 
+        <Demandes />
         <ContactStats />
 
         {/* Stats */}

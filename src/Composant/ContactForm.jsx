@@ -44,6 +44,17 @@ const messageComplet = ({ ville, telephone, email, message }) => [
   message.trim() || 'Pas de message.',
 ].filter(Boolean).join('\n\n');
 
+const postJson = async (url, body = {}) => {
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!res.ok) throw new Error(`${url} répond ${res.status}`);
+  return res.status === 204 ? null : res.json();
+};
+
 // Si l'envoi échoue, le visiteur peut envoyer la même demande depuis sa messagerie.
 const mailtoSecours = (d) => {
   const corps = [`Nom : ${d.nom}`, d.telephone && `Téléphone : ${d.telephone}`, messageComplet(d)].filter(Boolean).join('\n');
@@ -55,16 +66,17 @@ export default function ContactForm() {
     ...VIDE,
     sujet: PROJETS.find((p) => p.page && p.page === getPreviousPage())?.sujet || '',
   }));
-  const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'success' | 'error'
+  const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'success' | 'saved' (enregistrée, email en panne) | 'error'
+  const finished = status === 'success' || status === 'saved';
   const started = useRef(false);
   const successRef = useRef(null);
 
   // Sur mobile, la confirmation serait hors de l'écran : on y amène le visiteur.
   useEffect(() => {
-    if (status !== 'success') return;
+    if (!finished) return;
     successRef.current.focus({ preventScroll: true });
     successRef.current.scrollIntoView({ block: 'center' });
-  }, [status]);
+  }, [finished]);
 
   const handleChange = (e) => {
     if (!started.current) {
@@ -88,17 +100,29 @@ export default function ContactForm() {
       message_content: messageComplet(formData),
     };
 
+    // 1. Enregistrée sur notre serveur, pour ne jamais perdre une demande.
+    let leadId = null;
     try {
-      // Chargé seulement au moment de l'envoi
+      leadId = (await postJson('/api/leads', formData)).id;
+    } catch (err) {
+      console.error('Enregistrement de la demande impossible', err);
+    }
+
+    // 2. Envoyée par email (EmailJS, chargé seulement à ce moment).
+    let emailSent = false;
+    try {
       const { default: emailjs } = await import('@emailjs/browser');
       await emailjs.send('service_9kofzwn', 'template_t2h9wro', templateParams, '2-rIsdkp_jIJdCDjy');
-      track(formData.sujet.startsWith('Devis') ? 'devis' : 'message');
-      setStatus('success');
+      emailSent = true;
+      if (leadId) postJson(`/api/leads/${leadId}/email`).catch(() => {});
     } catch (err) {
       console.error('Envoi du formulaire impossible', err);
       track('echec');
-      setStatus('error');
     }
+
+    if (leadId || emailSent) track(formData.sujet.startsWith('Devis') ? 'devis' : 'message');
+    if (emailSent) setStatus('success');
+    else setStatus(leadId ? 'saved' : 'error');
   };
 
   const sending = status === 'sending';
@@ -120,12 +144,12 @@ export default function ContactForm() {
 
         <div className="grid lg:grid-cols-[1fr_340px] gap-8 items-start">
           <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-5 md:p-10">
-            {status === 'success' ? (
+            {finished ? (
               <div ref={successRef} tabIndex={-1} role="status" className="outline-none">
                 <CircleCheck className="w-14 h-14 text-[#1F7A5A]" aria-hidden="true" />
-                <h2 className="mt-4 text-2xl font-bold text-gray-900">Votre demande est bien envoyée</h2>
+                <h2 className="mt-4 text-2xl font-bold text-gray-900">{status === 'success' ? 'Votre demande est bien envoyée' : 'Votre demande est bien enregistrée'}</h2>
                 <p className="mt-2 mb-8 text-gray-600">
-                  Merci {formData.nom}. Une urgence ? Appelez-nous au{' '}
+                  Merci {formData.nom}. {status === 'success' ? 'Une urgence ? Appelez-nous au' : 'Pour une réponse plus rapide, appelez-nous au'}{' '}
                   <a href={`tel:${BUSINESS.telephone}`} className="font-bold text-[#4A7326] underline">{BUSINESS.telephoneDisplay}</a>.
                 </p>
                 {!autreDemande && <Etapes />}
@@ -237,7 +261,7 @@ export default function ContactForm() {
           </div>
 
           <aside className="space-y-6">
-            {status !== 'success' && (
+            {!finished && (
               <div className="bg-gray-50 rounded-2xl border border-gray-100 p-6">
                 <h2 className="text-lg font-bold text-gray-900 mb-5">Et ensuite ?</h2>
                 <Etapes />

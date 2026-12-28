@@ -68,7 +68,8 @@ const MentionsLegales = () => {
           </p>
           <p className="mt-4">
             <strong>Formulaire de contact :</strong> les informations saisies servent uniquement à traiter votre demande.
-            Elles nous sont transmises par email au moyen du service EmailJS.
+            Elles sont enregistrées sur notre site, consultables par GLOBAL RENO seulement, et nous sont transmises par email
+            au moyen du service EmailJS. Elles sont supprimées de notre site au plus tard au bout de 3 ans.
           </p>
           <p className="mt-4">
             <strong>Mesure d'audience :</strong> le site compte le nombre de visites, de clics sur le téléphone et
