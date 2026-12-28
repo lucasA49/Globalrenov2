@@ -28,10 +28,10 @@ export default function RealizationsBannerDesktop() {
             Demander un devis gratuit
           </Link>
           <a
-            href="#chantiers"
+            href="#avant-apres"
             className="bg-white border border-[#4A7326] text-[#4A7326] hover:bg-gray-50 px-6 py-3 rounded-md font-semibold transition"
           >
-            Voir les chantiers
+            Voir un avant / après
           </a>
         </div>
       </div>
