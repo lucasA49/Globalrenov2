@@ -12,7 +12,7 @@ const ImpactSection = () => {
   };
 
   return (
-    <section className="bg-white pb-0 pt-10">
+    <section id="avant-apres" className="bg-white pb-0 pt-10 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* --- TITRE --- */}
