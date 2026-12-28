@@ -7,7 +7,7 @@ import SeoHead from "../Composant/SeoHead";
 import PageIntro from "../Composant/PageIntro";
 import FaqSection from "../Composant/FaqSection";
 import { SERVICE_PAGES } from "../lib/services";
-import { PLABENNEC, breadcrumbSchema, faqSchema, mapsUrl } from "../lib/business";
+import { HOURS, PLABENNEC, breadcrumbSchema, faqSchema, mapsUrl } from "../lib/business";
 
 const { address: a } = PLABENNEC;
 const fullAddress = `${a.street}, ${a.postalCode} ${a.city}`;
@@ -15,7 +15,7 @@ const fullAddress = `${a.street}, ${a.postalCode} ${a.city}`;
 const FAQ_PLABENNEC = [
   {
     q: "Où se trouve l'agence Global Réno de Plabennec ?",
-    a: `L'agence se trouve au ${fullAddress}, au nord de Brest, dans le Finistère. Téléphone : ${PLABENNEC.telephoneDisplay}.`,
+    a: `L'agence se trouve au ${fullAddress}, au nord de Brest, dans le Finistère. Téléphone : ${PLABENNEC.telephoneDisplay}. ${HOURS.text}.`,
   },
   {
     q: "Dans quelles communes intervenez-vous autour de Plabennec ?",
@@ -119,6 +119,8 @@ export default function AgencePlabennec() {
               <strong>Global Réno, agence de Plabennec</strong>
               <br />
               {fullAddress}
+              <br />
+              {HOURS.text}
             </address>
             <a
               href={PLABENNEC.googleBusinessUrl || mapsUrl(a)}

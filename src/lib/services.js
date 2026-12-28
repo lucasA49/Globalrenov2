@@ -14,7 +14,7 @@ export const SERVICE_PAGES = [
     name: 'Isolation thermique par l’extérieur (ITE)',
     title: 'Isolation extérieure à Cholet et Plabennec | Global Réno RGE',
     description:
-      "Isolation thermique par l'extérieur (ITE) par une entreprise certifiée RGE, à Cholet (49) et Plabennec (29). Étapes, aides 2026 et démarches. Devis gratuit.",
+      "Isolation thermique par l'extérieur (ITE) par une entreprise certifiée RGE, à Cholet (49) et Plabennec (29). Étapes, aides et démarches. Devis gratuit.",
     h1: 'Isolation thermique par l’extérieur à Cholet et Plabennec',
     intro:
       "L'isolation thermique par l'extérieur consiste à envelopper les murs de la maison d'un isolant, protégé par un enduit ou un bardage. Elle réduit les pertes de chaleur sans toucher aux pièces de vie. Global Réno, entreprise certifiée RGE, la réalise autour de Cholet et de Plabennec.",

@@ -146,6 +146,18 @@ export const PLABENNEC_ID = `${SITE}/agence-plabennec#agence`;
 export const mapsUrl = ({ street, postalCode, city }) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Global Réno, ${street}, ${postalCode} ${city}`)}`;
 
+// Horaires de la fiche Google, identiques pour les deux agences (confirmés par
+// Lucas le 28/12/2026). À modifier ici ET sur Google en même temps.
+export const HOURS = {
+  text: 'Du lundi au vendredi, de 8h à 18h',
+  schema: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '08:00',
+    closes: '18:00',
+  },
+};
+
 export const SAME_AS = [GOOGLE_BUSINESS_URL, ...OTHER_PROFILES].filter(Boolean);
 
 export const BUSINESS_ID = `${SITE}/#entreprise`;
@@ -172,7 +184,7 @@ export const FAQ = [
   },
   {
     q: 'Où se trouvent les agences de Global Réno ?',
-    a: 'Global Réno a deux agences : 20 Rue du Champ Blanc, 49280 Mazières-en-Mauges, à côté de Cholet (Maine-et-Loire), et 11 Rue Gustave Eiffel, 29860 Plabennec, au nord de Brest (Finistère).',
+    a: 'Global Réno a deux agences : 20 Rue du Champ Blanc, 49280 Mazières-en-Mauges, à côté de Cholet (Maine-et-Loire), et 11 Rue Gustave Eiffel, 29860 Plabennec, au nord de Brest (Finistère). Elles sont ouvertes du lundi au vendredi, de 8h à 18h.',
   },
   {
     q: 'Faut-il une autorisation pour ravaler sa façade à Cholet ?',
@@ -212,6 +224,7 @@ export function businessSchema() {
     telephone: BUSINESS.telephone,
     email: BUSINESS.email,
     priceRange: '€€',
+    openingHoursSpecification: HOURS.schema,
     identifier: { '@type': 'PropertyValue', propertyID: 'SIRET', value: BUSINESS.siret.replace(/\s/g, '') },
     address: {
       '@type': 'PostalAddress',
@@ -284,6 +297,7 @@ function plabennecSchema() {
     telephone: PLABENNEC.telephone,
     email: BUSINESS.email,
     priceRange: '€€',
+    openingHoursSpecification: HOURS.schema,
     address: {
       '@type': 'PostalAddress',
       streetAddress: a.street,
