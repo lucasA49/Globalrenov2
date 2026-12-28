@@ -8,7 +8,8 @@
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.js",
     "preview": "vite preview",
     "start": "node server/index.js",
-    "photo": "node scripts/photo.js"
+    "photo": "node scripts/photo.js",
+    "verifier": "node scripts/verifier-site.js"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
