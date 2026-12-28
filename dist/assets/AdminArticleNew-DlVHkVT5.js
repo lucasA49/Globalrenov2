@@ -1,0 +1,1 @@
+import{j as r}from"./tiptap-bw-8ZBs3.js";import{A as t}from"./AdminArticleForm-9fpYhxO-.js";import"./vendor-XUgVFSAr.js";import"./index-Db1Xqu_d.js";import"./AdminLayout-BheXTn99.js";import"./api-DhPXMvlm.js";import"./eye-BFZFmxOw.js";function A(){return r.jsx(t,{})}export{A as default};
