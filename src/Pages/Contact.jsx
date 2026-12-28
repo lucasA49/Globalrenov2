@@ -1,14 +1,15 @@
 import Header from "../Composant/Header";
 import Footer from "../Composant/Footer";
 import ContactForm from "../Composant/ContactForm";
+import AgencesSection from "../Composant/AgencesSection";
 
 const SITE = 'https://globalreno-renovation.fr';
 
 export default function Contact() {
   return (
     <>
-      <title>Contactez Global Réno | Devis Gratuit Rénovation Cholet</title>
-      <meta name="description" content="Demandez un devis gratuit à Global Réno. Toiture, façade, isolation, peinture à Cholet et dans le Maine-et-Loire. Réponse rapide." />
+      <title>Devis gratuit rénovation à Cholet et Plabennec | Global Réno</title>
+      <meta name="description" content="Demandez un devis gratuit à Global Réno. Toiture, façade, isolation, peinture à Cholet (49) et Plabennec (29). Réponse rapide." />
       <meta name="robots" content="index, follow" />
       <link rel="canonical" href={`${SITE}/contact`} />
 
@@ -22,6 +23,7 @@ export default function Contact() {
       <Header />
       <main>
         <ContactForm />
+        <AgencesSection />
       </main>
       <Footer />
     </>

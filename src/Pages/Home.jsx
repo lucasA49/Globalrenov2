@@ -6,6 +6,7 @@ import Footer from "../Composant/Footer";
 import ContactSection from "../Composant/ContactSection";
 import TrustAndProcessSection from "../Composant/TrustAndProcessSection";
 import FaqSection from "../Composant/FaqSection";
+import AgencesSection from "../Composant/AgencesSection";
 import { SITE, faqSchema } from "../lib/business";
 
 // La fiche entreprise (LocalBusiness) est injectée sur toutes les pages
@@ -15,12 +16,12 @@ export default function Home() {
   return (
     <>
       <title>Global Réno | Toiture, Façade & Isolation RGE à Cholet</title>
-      <meta name="description" content="Global Réno, entreprise certifiée RGE à Cholet (49). Toiture, isolation thermique extérieure éligible MaPrimeRénov', ravalement de façade, peinture. Devis gratuit." />
+      <meta name="description" content="Global Réno, entreprise certifiée RGE près de Cholet (49) : isolation extérieure, ravalement de façade, toiture, peinture. Agence à Plabennec (29). Devis gratuit." />
       <meta name="robots" content="index, follow" />
       <link rel="canonical" href={`${SITE}/`} />
 
       <meta property="og:title" content="Global Réno — Rénovation à Cholet" />
-      <meta property="og:description" content="Entreprise certifiée RGE. Toiture, isolation, façade, peinture. Devis gratuit à Cholet et dans tout le Maine-et-Loire." />
+      <meta property="og:description" content="Entreprise certifiée RGE. Toiture, isolation, façade, peinture. Agences près de Cholet (49) et à Plabennec (29). Devis gratuit." />
       <meta property="og:type" content="website" />
       <meta property="og:url" content={`${SITE}/`} />
       <meta property="og:image" content={`${SITE}/globalreno.png`} />
@@ -33,6 +34,7 @@ export default function Home() {
       <PrestationsCards />
       <ValeursIcons />
       <TrustAndProcessSection/>
+      <AgencesSection />
       <FaqSection />
       <ContactSection />
       <Footer />

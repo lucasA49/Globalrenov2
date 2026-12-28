@@ -3,7 +3,10 @@ import { FAQ } from "../lib/business";
 
 // <details>/<summary> : les réponses restent dans le HTML même repliées,
 // donc lisibles par Google et les robots IA sans JavaScript.
-export default function FaqSection() {
+export default function FaqSection({
+  items = FAQ,
+  intro = "Isolation, façade, toiture, peinture : nos réponses.",
+}) {
   return (
     <section id="faq" className="bg-gray-50 py-20 px-6">
       <div className="max-w-3xl mx-auto">
@@ -11,11 +14,11 @@ export default function FaqSection() {
           Questions fréquentes
         </h2>
         <p className="mt-4 text-center text-gray-600">
-          Isolation, façade, peinture à Cholet et dans le Maine-et-Loire : nos réponses.
+          {intro}
         </p>
 
         <div className="mt-10 space-y-4">
-          {FAQ.map(({ q, a }) => (
+          {items.map(({ q, a }) => (
             <details
               key={q}
               className="group bg-white rounded-2xl border border-gray-100 shadow-sm p-6"

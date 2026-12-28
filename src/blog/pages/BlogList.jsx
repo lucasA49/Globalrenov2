@@ -157,7 +157,7 @@ export default function BlogList() {
         {/* SEO Local CTA */}
         <div className="bg-[#4F7A28] mt-16 py-14 text-white text-center">
           <div className="max-w-3xl mx-auto px-6">
-            <h2 className="text-2xl font-bold mb-3">Intervention à Cholet et dans tout le Maine-et-Loire</h2>
+            <h2 className="text-2xl font-bold mb-3">Intervention autour de Cholet (49) et de Plabennec (29)</h2>
             <p className="text-white/80 mb-6">
               Devis gratuit et sans engagement pour vos projets de rénovation — toiture, façade, isolation, peinture.
             </p>

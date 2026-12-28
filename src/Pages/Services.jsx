@@ -9,7 +9,7 @@ export default function Services() {
   return (
     <>
       <title>Toiture, Isolation RGE & Façade à Cholet — Global Réno</title>
-      <meta name="description" content="Toiture, isolation thermique extérieure (entreprise RGE, éligible MaPrimeRénov' et CEE), ravalement de façade, peinture. Global Réno intervient à Cholet et dans tout le Maine-et-Loire. Devis gratuit." />
+      <meta name="description" content="Isolation extérieure par une entreprise RGE, ravalement de façade, toiture, peinture : les services de Global Réno à Cholet (49) et Plabennec (29). Devis gratuit." />
       <meta name="robots" content="index, follow" />
       <link rel="canonical" href={`${SITE}/services`} />
 

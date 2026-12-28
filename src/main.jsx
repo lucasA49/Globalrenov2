@@ -9,6 +9,9 @@ import Contact from "./Pages/Contact";
 import Services from "./Pages/Services";
 import Realisation from "./Pages/Realisation";
 import Cgv from "./Pages/Cgv";
+import AgencePlabennec from "./Pages/AgencePlabennec";
+import ServiceDetail from "./Pages/ServiceDetail";
+import { SERVICE_PAGES } from "./lib/services";
 import NotFound from "./Pages/NotFound";
 
 // Code splitting — chargement à la demande
@@ -41,6 +44,8 @@ const router = createBrowserRouter([{ element: <Root />, children: [
   { path: "/", element: <Home /> },
   { path: "/contact", element: <Contact /> },
   { path: "/services", element: <Services /> },
+  ...SERVICE_PAGES.map((s) => ({ path: s.path, element: <ServiceDetail key={s.path} service={s} /> })),
+  { path: "/agence-plabennec", element: <AgencePlabennec /> },
   { path: "/realisations", element: <Realisation /> },
   { path: "/mentions-legales", element: <Cgv /> },
 

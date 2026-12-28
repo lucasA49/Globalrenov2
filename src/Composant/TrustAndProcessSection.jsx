@@ -17,7 +17,7 @@ import {
    ça renforce la crédibilité auprès des clients et de Google.
 ========================= */
 const certifications = [
-  { id: 1, name: "Certifié RGE", icon: Award, description: "Éligible MaPrimeRénov' & CEE" },
+  { id: 1, name: "Certifié RGE", icon: Award, description: "Exigé pour les aides à la rénovation" },
   { id: 2, name: "Assurance Décennale", icon: ShieldCheck, description: "Travaux garantis 10 ans" },
   { id: 3, name: "Devis gratuit", icon: BadgeCheck, description: "Sans engagement, réponse rapide" },
 ];

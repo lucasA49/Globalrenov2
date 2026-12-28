@@ -33,9 +33,8 @@ export default function PrestationsCards() {
               <p className="mt-4 text-gray-600 text-sm">
                 Rafraîchissez votre maison ou vos locaux professionnels : murs, volets, portails, façades.
               </p>
-              {/* LIEN VERS ID service-1 */}
               <NavLink
-                to="/services#service-1"
+                to="/peinture-interieure-exterieure"
                 className="inline-block mt-6 text-[#1F7A5A] font-semibold hover:underline"
               >
                 En savoir plus →
@@ -56,9 +55,8 @@ export default function PrestationsCards() {
               <p className="mt-4 text-gray-600 text-sm">
                 Façade qui noircit, fissure ou s'abîme ? On diagnostique et on redonne vie à votre façade.
               </p>
-              {/* LIEN VERS ID service-2 */}
               <NavLink
-                to="/services#service-2"
+                to="/ravalement-facade"
                 className="inline-block mt-6 text-[#1F7A5A] font-semibold hover:underline"
               >
                 En savoir plus →
@@ -77,11 +75,10 @@ export default function PrestationsCards() {
             <div className="p-8">
               <h3 className="text-xl font-semibold text-gray-900">Isolation thermique extérieure</h3>
               <p className="mt-4 text-gray-600 text-sm">
-                Votre maison perd sa chaleur ? Entreprise certifiée RGE : l'ITE réduit vos factures de chauffage et ouvre droit à MaPrimeRénov' et aux primes CEE.
+                Votre maison perd sa chaleur ? Entreprise certifiée RGE : l'ITE réduit vos besoins de chauffage, avec des aides possibles selon votre projet.
               </p>
-              {/* LIEN VERS ID service-3 */}
               <NavLink
-                to="/services#service-3"
+                to="/isolation-thermique-exterieure"
                 className="inline-block mt-6 text-[#1F7A5A] font-semibold hover:underline"
               >
                 En savoir plus →
@@ -101,7 +98,7 @@ export default function PrestationsCards() {
                 Fuite, tuiles cassées, mousse sur le toit ? On répare et entretient votre toiture à Cholet et alentours.
               </p>
               <NavLink
-                to="/services#service-4"
+                to="/couverture-toiture"
                 className="inline-block mt-6 text-[#1F7A5A] font-semibold hover:underline"
               >
                 En savoir plus →
@@ -113,4 +110,4 @@ export default function PrestationsCards() {
       </div>
     </section>
   );
-}
+}
