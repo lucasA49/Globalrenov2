@@ -37,7 +37,7 @@ const ContactSection = () => {
             </NavLink>
             <a
               href="tel:+33682312459"
-              className="mt-4 inline-flex items-center gap-2 bg-white hover:bg-gray-100 text-[#4F7A28] text-sm font-bold py-3 px-8 rounded shadow-lg uppercase tracking-wide transition-colors duration-300"
+              className="mt-4 inline-flex items-center gap-2 bg-white hover:bg-gray-100 text-[#4A7326] text-sm font-bold py-3 px-8 rounded shadow-lg uppercase tracking-wide transition-colors duration-300"
             >
               <Phone className="w-4 h-4" /> Appeler maintenant
             </a>

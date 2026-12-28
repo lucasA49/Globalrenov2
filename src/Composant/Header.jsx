@@ -14,7 +14,7 @@ export default function Header() {
   return (
     <>
     {/* 1. Le header a maintenant un fond VERT par défaut (pour la partie droite) */}
-    <header className="fixed top-0 left-0 w-full z-50 bg-[#4F7A28] shadow-md h-20">
+    <header className="fixed top-0 left-0 w-full z-50 bg-[#4A7326] shadow-md h-20">
       
       {/* 2. LA FORME BLANCHE EN BIAIS (Background blanc trapézoïdal) */}
       {/* - absolute : se place par dessus le fond vert
@@ -22,7 +22,7 @@ export default function Header() {
           - clip-path : Crée la découpe en diagonale
       */}
       <div 
-        className="absolute top-0 left-0 h-full w-[70%] sm:w-[50%] md:w-[40%] lg:w-[35%] bg-white z-0"
+        className="absolute top-0 left-0 h-full w-[60%] sm:w-[50%] md:w-[40%] lg:w-[35%] bg-white z-0"
         style={{ clipPath: "polygon(0 0, 100% 0, 85% 100%, 0% 100%)" }}
       ></div>
 
@@ -38,7 +38,7 @@ export default function Header() {
         </div>
 
         {/* NAV DESKTOP (Zone Verte) */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
+        <nav className="hidden lg:flex items-center gap-8 text-sm font-medium">
           <NavLink to="/" className={linkClass}>
             Accueil
           </NavLink>
@@ -62,7 +62,7 @@ export default function Header() {
           {/* Téléphone cliquable, toujours visible sur desktop */}
           <a
             href="tel:+33682312459"
-            className="flex items-center gap-2 bg-white text-[#4F7A28] px-4 py-2 rounded-full font-bold hover:bg-gray-100 transition"
+            className="flex items-center gap-2 bg-white text-[#4A7326] px-4 py-2 rounded-full font-bold hover:bg-gray-100 transition"
           >
             <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
               <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
@@ -72,11 +72,11 @@ export default function Header() {
         </nav>
 
         {/* MOBILE : téléphone cliquable + burger */}
-        <div className="md:hidden flex items-center gap-3">
+        <div className="lg:hidden flex items-center gap-3">
           <a
             href="tel:+33682312459"
             aria-label="Appeler Global Réno"
-            className="flex items-center justify-center w-10 h-10 rounded-full bg-white text-[#4F7A28]"
+            className="flex items-center justify-center w-10 h-10 rounded-full bg-white text-[#4A7326]"
           >
             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
               <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
@@ -110,7 +110,7 @@ export default function Header() {
 
       {/* NAV MOBILE (Dropdown) */}
       {open && (
-        <div className="md:hidden bg-[#4F7A28] border-t border-white/20 absolute w-full left-0 top-20 shadow-xl">
+        <div className="lg:hidden bg-[#4A7326] border-t border-white/20 absolute w-full left-0 top-20 shadow-xl">
           <nav className="flex flex-col px-6 py-6 gap-6 text-white text-lg font-medium">
             <NavLink to="/" onClick={() => setOpen(false)}>
               Accueil
@@ -131,7 +131,7 @@ export default function Header() {
             <NavLink
               to="/contact"
               onClick={() => setOpen(false)}
-              className="bg-white text-[#4F7A28] text-center px-4 py-2 rounded font-bold"
+              className="bg-white text-[#4A7326] text-center px-4 py-2 rounded font-bold"
             >
               Demander un devis
             </NavLink>

@@ -32,7 +32,7 @@ const AdminArticleEdit = lazy(() => import("./admin/pages/AdminArticleEdit"));
 
 const Loader = () => (
   <div className="min-h-screen flex items-center justify-center bg-gray-50">
-    <div className="w-10 h-10 border-4 border-[#4F7A28] border-t-transparent rounded-full animate-spin" />
+    <div className="w-10 h-10 border-4 border-[#4A7326] border-t-transparent rounded-full animate-spin" />
   </div>
 );
 

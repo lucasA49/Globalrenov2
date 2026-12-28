@@ -70,12 +70,12 @@ export default function BlogList() {
       <Header />
 
       {/* Hero */}
-      <section className="bg-[#4F7A28] pt-32 pb-16 text-white">
+      <section className="bg-[#4A7326] pt-32 pb-16 text-white">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h1 className="text-4xl md:text-5xl font-extrabold mb-4">
             Blog Rénovation
           </h1>
-          <p className="text-white/80 text-lg max-w-2xl mx-auto">
+          <p className="text-white/90 text-lg max-w-2xl mx-auto">
             Conseils d'experts, guides pratiques et actualités sur la rénovation, toiture, façade et isolation à Cholet et dans le Maine-et-Loire.
           </p>
         </div>
@@ -91,8 +91,8 @@ export default function BlogList() {
                 onClick={() => setCategory(cat.value)}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-all cursor-pointer ${
                   category === cat.value
-                    ? 'bg-[#4F7A28] text-white shadow-sm'
-                    : 'bg-white text-gray-600 border border-gray-200 hover:border-[#4F7A28] hover:text-[#4F7A28]'
+                    ? 'bg-[#4A7326] text-white shadow-sm'
+                    : 'bg-white text-gray-600 border border-gray-200 hover:border-[#4A7326] hover:text-[#4A7326]'
                 }`}
               >
                 {cat.label}
@@ -114,7 +114,7 @@ export default function BlogList() {
             </div>
           ) : data.articles.length === 0 ? (
             <div className="text-center py-24">
-              <p className="text-gray-400 text-lg">Aucun article dans cette catégorie pour l'instant.</p>
+              <p className="text-gray-500 text-lg">Aucun article dans cette catégorie pour l'instant.</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -140,7 +140,7 @@ export default function BlogList() {
                   onClick={() => setPage(p)}
                   className={`w-10 h-10 rounded-lg text-sm font-medium cursor-pointer transition-all ${
                     p === page
-                      ? 'bg-[#4F7A28] text-white'
+                      ? 'bg-[#4A7326] text-white'
                       : 'border border-gray-200 text-gray-600 hover:bg-gray-50'
                   }`}
                 >
@@ -159,15 +159,15 @@ export default function BlogList() {
         </div>
 
         {/* SEO Local CTA */}
-        <div className="bg-[#4F7A28] mt-16 py-14 text-white text-center">
+        <div className="bg-[#4A7326] mt-16 py-14 text-white text-center">
           <div className="max-w-3xl mx-auto px-6">
             <h2 className="text-2xl font-bold mb-3">Intervention autour de Cholet (49) et de Plabennec (29)</h2>
-            <p className="text-white/80 mb-6">
+            <p className="text-white/90 mb-6">
               Devis gratuit et sans engagement pour vos projets de rénovation — toiture, façade, isolation, peinture.
             </p>
             <a
               href="/contact"
-              className="inline-block px-8 py-3.5 bg-white text-[#4F7A28] font-bold rounded-xl hover:bg-gray-50 transition-colors cursor-pointer"
+              className="inline-block px-8 py-3.5 bg-white text-[#4A7326] font-bold rounded-xl hover:bg-gray-50 transition-colors cursor-pointer"
             >
               Demander un devis gratuit
             </a>

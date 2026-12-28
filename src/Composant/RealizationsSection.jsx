@@ -69,9 +69,9 @@ export default function RealizationsSection() {
 
               {/* Contenu de la carte */}
               <div className="p-8 flex flex-col flex-grow">
-                <h3 className="text-2xl font-bold text-gray-900 leading-tight mb-3">
+                <h2 className="text-2xl font-bold text-gray-900 leading-tight mb-3">
                   {project.title}
-                </h3>
+                </h2>
                 
                 {/* Détails (Année, Lieu, Surface) */}
                 <div className="text-sm font-medium text-gray-500 mb-6 flex flex-wrap gap-x-4 gap-y-2">

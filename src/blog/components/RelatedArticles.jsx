@@ -12,7 +12,7 @@ export default function RelatedArticles({ articles }) {
           <Link
             key={article._id}
             to={`/blog/${article.slug}`}
-            className="group p-5 bg-white rounded-xl border border-gray-100 hover:border-[#4F7A28]/30 hover:shadow-md transition-all cursor-pointer"
+            className="group p-5 bg-white rounded-xl border border-gray-100 hover:border-[#4A7326]/30 hover:shadow-md transition-all cursor-pointer"
           >
             {article.image && (
               <img
@@ -22,10 +22,10 @@ export default function RelatedArticles({ articles }) {
                 className="w-full h-32 object-cover rounded-lg mb-4 group-hover:scale-[1.02] transition-transform"
               />
             )}
-            <h3 className="font-semibold text-gray-900 text-sm leading-snug group-hover:text-[#4F7A28] transition-colors line-clamp-2 mb-2">
+            <h3 className="font-semibold text-gray-900 text-sm leading-snug group-hover:text-[#4A7326] transition-colors line-clamp-2 mb-2">
               {article.title}
             </h3>
-            <span className="flex items-center gap-1.5 text-xs text-gray-400">
+            <span className="flex items-center gap-1.5 text-xs text-gray-500">
               <Calendar size={12} />
               {new Date(article.createdAt).toLocaleDateString('fr-FR')}
             </span>

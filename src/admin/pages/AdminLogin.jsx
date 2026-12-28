@@ -38,8 +38,8 @@ export default function AdminLogin() {
 
         {/* Form card */}
         <div className="bg-white rounded-2xl shadow-2xl p-8">
-          <div className="flex items-center justify-center w-12 h-12 bg-[#4F7A28]/10 rounded-xl mx-auto mb-6">
-            <Lock size={24} className="text-[#4F7A28]" />
+          <div className="flex items-center justify-center w-12 h-12 bg-[#4A7326]/10 rounded-xl mx-auto mb-6">
+            <Lock size={24} className="text-[#4A7326]" />
           </div>
 
           {error && (
@@ -61,7 +61,7 @@ export default function AdminLogin() {
                 placeholder="admin@globalreno.fr"
                 required
                 autoComplete="email"
-                className="w-full px-4 py-3 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4F7A28] focus:border-transparent transition-all"
+                className="w-full px-4 py-3 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4A7326] focus:border-transparent transition-all"
               />
             </div>
 
@@ -78,7 +78,7 @@ export default function AdminLogin() {
                   placeholder="••••••••"
                   required
                   autoComplete="current-password"
-                  className="w-full px-4 py-3 pr-12 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4F7A28] focus:border-transparent transition-all"
+                  className="w-full px-4 py-3 pr-12 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4A7326] focus:border-transparent transition-all"
                 />
                 <button
                   type="button"
@@ -93,7 +93,7 @@ export default function AdminLogin() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-[#4F7A28] hover:bg-[#3d6020] text-white font-semibold rounded-lg transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full py-3 bg-[#4A7326] hover:bg-[#3d6020] text-white font-semibold rounded-lg transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {loading ? (
                 <span className="flex items-center justify-center gap-2">

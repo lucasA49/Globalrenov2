@@ -17,19 +17,19 @@ export default function RealizationsBannerDesktop() {
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 space-y-8">
         <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900">
           NOS RÉALISATIONS
-          <span className="block mt-3 w-24 h-1.5 bg-[#4F7A28] rounded-full"></span>
+          <span className="block mt-3 w-24 h-1.5 bg-[#4A7326] rounded-full"></span>
         </h1>
 
         <div className="flex flex-wrap gap-4">
           <Link
             to="/contact"
-            className="bg-[#4F7A28] hover:bg-[#3f621f] text-white px-6 py-3 rounded-md font-semibold transition"
+            className="bg-[#4A7326] hover:bg-[#3f621f] text-white px-6 py-3 rounded-md font-semibold transition"
           >
             Demander un devis gratuit
           </Link>
           <a
             href="#chantiers"
-            className="bg-white border border-[#4F7A28] text-[#4F7A28] hover:bg-gray-50 px-6 py-3 rounded-md font-semibold transition"
+            className="bg-white border border-[#4A7326] text-[#4A7326] hover:bg-gray-50 px-6 py-3 rounded-md font-semibold transition"
           >
             Voir les chantiers
           </a>

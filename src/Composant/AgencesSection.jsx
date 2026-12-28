@@ -38,21 +38,21 @@ export default function AgencesSection() {
               <p className="mt-1 text-gray-600">{a.subtitle}</p>
               <address className="mt-5 not-italic space-y-3 text-gray-700">
                 <a href={a.map} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 hover:underline">
-                  <MapPin className="w-5 h-5 shrink-0 mt-0.5 text-[#4F7A28]" />
+                  <MapPin className="w-5 h-5 shrink-0 mt-0.5 text-[#4A7326]" />
                   {a.address.street}, {a.address.postalCode} {a.address.city}
                 </a>
                 <a href={`tel:${a.telephone}`} className="flex items-center gap-3 hover:underline">
-                  <Phone className="w-5 h-5 shrink-0 text-[#4F7A28]" />
+                  <Phone className="w-5 h-5 shrink-0 text-[#4A7326]" />
                   {a.telephoneDisplay}
                 </a>
               </address>
               <p className="mt-3 flex items-center gap-3 text-gray-700">
-                <Clock className="w-5 h-5 shrink-0 text-[#4F7A28]" />
+                <Clock className="w-5 h-5 shrink-0 text-[#4A7326]" />
                 {HOURS.text}
               </p>
               <p className="mt-5 text-sm text-gray-600">{a.zone}</p>
               {a.page && (
-                <Link to={a.page} className="mt-5 inline-block text-[#4F7A28] font-bold hover:underline">
+                <Link to={a.page} className="mt-5 inline-block text-[#4A7326] font-bold hover:underline">
                   Découvrir l'agence de Plabennec →
                 </Link>
               )}

@@ -102,7 +102,7 @@ router.delete('/articles/:id', async (req, res) => {
 router.post('/upload', upload.single('image'), processImage, (req, res) => {
   if (!req.file) return res.status(400).json({ message: 'Aucun fichier reçu' });
   const url = req.file.cloudinaryUrl
-    || `${process.env.BACKEND_URL || process.env.API_URL || 'http://localhost:5001'}/uploads/${req.file.filename}`;
+    || `${process.env.BACKEND_URL || process.env.API_URL || ''}/uploads/${req.file.filename}`;
   res.json({ url, filename: req.file.filename });
 });
 

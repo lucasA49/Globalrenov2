@@ -5,7 +5,7 @@ import { BUSINESS } from "../lib/business";
 // En-tête des pages service et agence : sans image, donc affiché immédiatement.
 export default function PageIntro({ crumb, h1, intro, telephone = BUSINESS.telephone, telephoneDisplay = BUSINESS.telephoneDisplay }) {
   return (
-    <section className="bg-[#4F7A28] text-white pt-28 pb-16 px-6">
+    <section className="bg-[#4A7326] text-white pt-28 pb-16 px-6">
       <div className="max-w-4xl mx-auto">
         <nav aria-label="Fil d'Ariane" className="text-sm">
           <Link to="/" className="underline hover:no-underline">Accueil</Link>

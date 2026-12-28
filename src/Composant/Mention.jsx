@@ -2,7 +2,7 @@ import React from 'react';
 
 const MentionsLegales = () => {
   return (
-    <div className="max-w-4xl mx-auto px-6 py-12 text-gray-800">
+    <div className="max-w-4xl mx-auto px-6 pt-32 pb-12 text-gray-800">
       <h1 className="text-3xl font-bold mb-8 text-center uppercase tracking-wider">Mentions Légales</h1>
       
       <div className="space-y-8 text-sm md:text-base">
@@ -69,7 +69,7 @@ const MentionsLegales = () => {
         </section>
       </div>
 
-      <p className="text-xs text-center text-gray-400 mt-12">
+      <p className="text-xs text-center text-gray-500 mt-12">
         Dernière mise à jour : {new Date().toLocaleDateString('fr-FR')}
       </p>
     </div>

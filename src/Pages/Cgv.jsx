@@ -13,7 +13,9 @@ export default function Cgv() {
       <link rel="canonical" href={`${SITE}/mentions-legales`} />
 
       <Header />
-      <MentionsLegales />
+      <main>
+        <MentionsLegales />
+      </main>
       <Footer />
     </>
   );

@@ -1,1 +1,0 @@
-import{j as t,O as r}from"./chunk-RDDDY3DX-BMT_SUzP.js";import{A as o}from"./AuthAdminContext-1yLnq4JY.js";import"./index-BrfahQPH.js";function m(){return t.jsx(o,{children:t.jsx(r,{})})}export{m as default};

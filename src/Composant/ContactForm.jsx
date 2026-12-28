@@ -79,7 +79,7 @@ const ContactForm = () => {
           </p>
           <a
             href={`tel:${BUSINESS.telephone}`}
-            className="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-md border-2 border-[#4F7A28] text-[#4F7A28] font-bold hover:bg-[#4F7A28] hover:text-white transition"
+            className="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-md border-2 border-[#4A7326] text-[#4A7326] font-bold hover:bg-[#4A7326] hover:text-white transition"
           >
             <Phone className="w-5 h-5" aria-hidden="true" /> Plus rapide ? {BUSINESS.telephoneDisplay}
           </a>

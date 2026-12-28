@@ -30,6 +30,7 @@ export default function Home() {
       <script type="application/ld+json">{JSON.stringify(faqSchema())}</script>
 
       <Header />
+      <main>
       <HeroPrestation />
       <PrestationsCards />
       <ValeursIcons />
@@ -37,6 +38,7 @@ export default function Home() {
       <AgencesSection />
       <FaqSection />
       <ContactSection />
+      </main>
       <Footer />
     </>
   );

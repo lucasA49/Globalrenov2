@@ -3,10 +3,10 @@ import { GOOGLE_BUSINESS_URL, PLABENNEC } from "../lib/business";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#4F7A28] text-white">
+    <footer className="bg-[#4A7326] text-white">
       
       {/* PARTIE HAUTE */}
-      <div className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
+      <div className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
 
         {/* LOGO */}
         <div>
@@ -20,24 +20,24 @@ Entreprise spécialisée en rénovation, toiture, peinture, ravalement de façad
         {/* PRESTATIONS */}
         <div>
           <h4 className="font-semibold mb-4">Prestations</h4>
-          <ul className="space-y-2 text-sm text-white/90">
+          <ul className="space-y-1 text-sm text-white/90">
             <li>
-              <NavLink to="/peinture-interieure-exterieure" className="hover:underline">
+              <NavLink to="/peinture-interieure-exterieure" className="inline-block py-1 hover:underline">
                 Peinture intérieure & extérieure
               </NavLink>
             </li>
             <li>
-              <NavLink to="/ravalement-facade" className="hover:underline">
+              <NavLink to="/ravalement-facade" className="inline-block py-1 hover:underline">
                 Ravalement & enduit de façade
               </NavLink>
             </li>
             <li>
-              <NavLink to="/isolation-thermique-exterieure" className="hover:underline">
+              <NavLink to="/isolation-thermique-exterieure" className="inline-block py-1 hover:underline">
                 Isolation thermique extérieure
               </NavLink>
             </li>
             <li>
-              <NavLink to="/couverture-toiture" className="hover:underline">
+              <NavLink to="/couverture-toiture" className="inline-block py-1 hover:underline">
                 Couverture & toiture
               </NavLink>
             </li>
@@ -47,24 +47,24 @@ Entreprise spécialisée en rénovation, toiture, peinture, ravalement de façad
         {/* NAVIGATION */}
         <div>
           <h4 className="font-semibold mb-4">Navigation</h4>
-          <ul className="space-y-2 text-sm text-white/90">
+          <ul className="space-y-1 text-sm text-white/90">
             <li>
-              <NavLink to="/services" className="hover:underline">
+              <NavLink to="/services" className="inline-block py-1 hover:underline">
                 Services
               </NavLink>
             </li>
             <li>
-              <NavLink to="/realisations" className="hover:underline">
+              <NavLink to="/realisations" className="inline-block py-1 hover:underline">
                 Réalisations
               </NavLink>
             </li>
             <li>
-              <NavLink to="/contact" className="hover:underline">
+              <NavLink to="/contact" className="inline-block py-1 hover:underline">
                 Contact
               </NavLink>
             </li>
             <li>
-              <NavLink to="/blog" className="hover:underline">
+              <NavLink to="/blog" className="inline-block py-1 hover:underline">
                 Blog
               </NavLink>
             </li>
@@ -74,31 +74,31 @@ Entreprise spécialisée en rénovation, toiture, peinture, ravalement de façad
         {/* CONTACT */}
         <div>
           <h4 className="font-semibold mb-4">Contact</h4>
-          <ul className="space-y-2 text-sm text-white/90">
+          <ul className="space-y-1 text-sm text-white/90">
             <li>📍 Près de Cholet : 20 Rue du Champ Blanc, 49280 Mazières-en-Mauges</li>
             <li>
               📍{" "}
-              <NavLink to={PLABENNEC.path} className="hover:underline">
+              <NavLink to={PLABENNEC.path} className="inline-block py-1 hover:underline">
                 Agence de Plabennec
               </NavLink>{" "}
               : {PLABENNEC.address.street}, {PLABENNEC.address.postalCode} {PLABENNEC.address.city}
             </li>
             <li>
               📞{" "}
-              <a href="tel:+33682312459" className="hover:underline">
+              <a href="tel:+33682312459" className="inline-block py-1 hover:underline">
                 06 82 31 24 59
               </a>
             </li>
             <li>
               ✉️{" "}
-              <a href="mailto:globalreno49@gmail.com" className="hover:underline">
+              <a href="mailto:globalreno49@gmail.com" className="inline-block py-1 hover:underline">
                 globalreno49@gmail.com
               </a>
             </li>
             {GOOGLE_BUSINESS_URL && (
               <li>
                 ⭐{" "}
-                <a href={GOOGLE_BUSINESS_URL} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                <a href={GOOGLE_BUSINESS_URL} target="_blank" rel="noopener noreferrer" className="inline-block py-1 hover:underline">
                   Notre fiche Google (avis & itinéraire)
                 </a>
               </li>
@@ -116,11 +116,11 @@ Entreprise spécialisée en rénovation, toiture, peinture, ravalement de façad
 
       {/* PARTIE BASSE */}
       <div className="border-t border-white/20">
-        <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between text-sm text-white/80">
+        <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between text-sm text-white/90">
           <p>© {new Date().getFullYear()} Global Reno – Tous droits réservés</p>
 
           <div className="flex gap-4 mt-3 md:mt-0">
-            <NavLink to="/mentions-legales" className="hover:underline">
+            <NavLink to="/mentions-legales" className="inline-block py-1 hover:underline">
               Mentions légales
             </NavLink>
           </div>

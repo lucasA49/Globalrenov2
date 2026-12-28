@@ -38,7 +38,7 @@ const ImpactSection = () => {
             className="absolute inset-0 w-full h-full object-cover object-[center_30%]" 
           />
           
-          <div className="absolute top-4 right-4 bg-green-600 text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-md z-10">
+          <div className="absolute top-4 right-4 bg-[#4A7326] text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-md z-10">
             Après
           </div>
 
@@ -104,7 +104,7 @@ const ImpactSection = () => {
       </div>
 
       {/* --- BANNIÈRE CTA --- */}
-      <div className="w-full bg-gradient-to-r from-[#4F7A28] to-[#1F7A5A] py-16 px-4 relative overflow-hidden">
+      <div className="w-full bg-gradient-to-r from-[#4A7326] to-[#1F7A5A] py-16 px-4 relative overflow-hidden">
         <div className="max-w-5xl mx-auto text-center relative z-10">
           <h2 className="text-3xl md:text-4xl font-black text-white mb-4 uppercase tracking-tight">
             Vous avez un projet d'envergure ?

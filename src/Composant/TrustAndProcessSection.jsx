@@ -77,7 +77,7 @@ export default function TrustAndProcessSection() {
                            hover:shadow-[0_0_22px_rgba(79,122,40,0.35)]"
               >
                 <cert.icon
-                  className="w-10 h-10 text-[#4F7A28] mb-3 group-hover:scale-110 transition-transform"
+                  className="w-10 h-10 text-[#4A7326] mb-3 group-hover:scale-110 transition-transform"
                   strokeWidth={1.5}
                 />
 
@@ -113,7 +113,7 @@ export default function TrustAndProcessSection() {
                   key={step.id}
                   className="flex flex-col items-center text-center relative z-10"
                 >
-                  <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#6B9E3C] to-[#4F7A28] flex items-center justify-center shadow-lg shadow-[#4F7A28]/30 mb-6 transition-transform hover:scale-105">
+                  <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#6B9E3C] to-[#4A7326] flex items-center justify-center shadow-lg shadow-[#4A7326]/30 mb-6 transition-transform hover:scale-105">
                     <step.icon className="w-10 h-10 text-white" strokeWidth={1.5} />
                   </div>
 

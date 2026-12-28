@@ -25,7 +25,7 @@ export default function FaqSection({
             >
               <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-gray-900">
                 <h3 className="text-base md:text-lg">{q}</h3>
-                <ChevronDown className="w-5 h-5 shrink-0 text-[#4F7A28] transition-transform group-open:rotate-180" />
+                <ChevronDown className="w-5 h-5 shrink-0 text-[#4A7326] transition-transform group-open:rotate-180" />
               </summary>
               <p className="mt-4 text-gray-600 leading-relaxed">{a}</p>
             </details>
