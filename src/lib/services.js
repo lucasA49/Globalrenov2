@@ -14,7 +14,7 @@ export const SERVICE_PAGES = [
     name: 'Isolation thermique par l’extérieur (ITE)',
     title: 'Isolation extérieure à Cholet et Plabennec | Global Réno RGE',
     description:
-      "Isolation thermique par l'extérieur (ITE) par une entreprise certifiée RGE, à Cholet (49) et Plabennec (29). Étapes, aides 2026 et démarches. Devis gratuit.",
+      "Isolation thermique par l'extérieur (ITE) par une entreprise certifiée RGE, à Cholet (49) et Plabennec (29). Étapes, aides et démarches. Devis gratuit.",
     h1: 'Isolation thermique par l’extérieur à Cholet et Plabennec',
     intro:
       "L'isolation thermique par l'extérieur consiste à envelopper les murs de la maison d'un isolant, protégé par un enduit ou un bardage. Elle réduit les pertes de chaleur sans toucher aux pièces de vie. Global Réno, entreprise certifiée RGE, la réalise autour de Cholet et de Plabennec.",
@@ -85,7 +85,7 @@ export const SERVICE_PAGES = [
       },
       {
         h2: 'Faut-il une déclaration de travaux ?',
-        text: 'Oui si la couleur ou les matériaux changent. Si vous refaites la façade à l’identique, aucune formalité n’est demandée en général, sauf en secteur protégé ou si la commune a décidé de soumettre les ravalements à autorisation. À Plabennec, la ville a publié un guide de coloration pour les façades du centre-ville et demande une déclaration préalable.',
+        text: 'Oui si la couleur ou les matériaux changent. Si vous refaites la façade à l’identique, aucune formalité n’est demandée en général, sauf en secteur protégé ou si la commune a décidé de soumettre les ravalements à autorisation. À Cholet, le centre-ville et une partie du Puy-Saint-Bonnet sont classés site patrimonial remarquable : l’architecte des Bâtiments de France y donne son avis sur les travaux de façade. À Plabennec, la ville a publié un guide de coloration pour les façades du centre-ville et demande une déclaration préalable.',
         link: { href: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F36779', label: 'Voir les règles sur service-public.gouv.fr' },
       },
     ],

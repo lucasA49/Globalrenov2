@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { api } from '../../lib/api';
+import { clearBlogData, peekBlogData } from '../../lib/blogData';
 import Header from '../../Composant/Header';
 import Footer from '../../Composant/Footer';
 import RelatedArticles from '../components/RelatedArticles';
@@ -16,11 +17,14 @@ const SITE_URL = 'https://globalreno-renovation.fr';
 
 export default function BlogArticle() {
   const { slug } = useParams();
-  const [data, setData] = useState({ article: null, related: [] });
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState(() =>
+    peekBlogData()?.article?.slug === slug ? peekBlogData() : { article: null, related: [] }
+  );
+  const [loading, setLoading] = useState(!data.article);
   const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
+    if (peekBlogData()?.article?.slug === slug) return clearBlogData;
     setLoading(true);
     setNotFound(false);
     api.get(`/articles/${slug}`)
@@ -46,6 +50,10 @@ export default function BlogArticle() {
   if (notFound || !data.article) {
     return (
       <>
+        <Helmet>
+          <title>Article introuvable | Global Réno</title>
+          <meta name="robots" content="noindex" />
+        </Helmet>
         <Header />
         <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center text-center px-6">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">Article introuvable</h1>
