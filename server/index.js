@@ -10,18 +10,25 @@ const { syncAdmin } = require('./lib/admin');
 const db = require('./config/db'); // initialise la base (fichier local ou Turso)
 const { syncArticles } = require('./lib/syncArticles');
 
-// Si JWT_SECRET n'est pas défini (variables d'environnement perdues lors d'un
+// Valeurs d'exemple de .env.example, lisibles par tous : jamais acceptées comme clé.
+const PUBLIC_SECRETS = [
+  'change_this_secret_key_in_production_min_32_chars',
+  'remplacer_par_une_cle_aleatoire_longue_min_32_chars',
+];
+
+// Si JWT_SECRET n'est pas défini, trop court ou public (variables d'environnement perdues lors d'un
 // redéploiement Hostinger), on génère une clé aléatoire et on la garde en base :
 // la connexion admin continue de marcher sans configuration.
 async function ensureJwtSecret() {
-  if (process.env.JWT_SECRET) return;
+  const secret = (process.env.JWT_SECRET || '').trim();
+  if (secret.length >= 32 && !PUBLIC_SECRETS.includes(secret)) return;
   await db.run('CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)');
   let row = await db.get("SELECT value FROM settings WHERE key = 'jwt_secret'");
   if (!row) {
     const secret = require('crypto').randomBytes(48).toString('hex');
     await db.run("INSERT INTO settings (key, value) VALUES ('jwt_secret', ?)", secret);
     row = { value: secret };
-    console.log('🔑 JWT_SECRET absent : clé générée et enregistrée en base');
+    console.log('🔑 JWT_SECRET absent ou non sûr : clé générée et enregistrée en base');
   }
   process.env.JWT_SECRET = row.value;
 }

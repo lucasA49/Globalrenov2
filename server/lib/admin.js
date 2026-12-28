@@ -6,7 +6,7 @@ const db = require('../config/db');
 const PUBLIC_PASSWORDS = ['GlobalReno2024!', 'MotDePasseSecurise123!'];
 
 const adminPassword = () => {
-  const password = process.env.ADMIN_PASSWORD;
+  const password = (process.env.ADMIN_PASSWORD || '').trim();
   return password && !PUBLIC_PASSWORDS.includes(password) ? password : null;
 };
 
