@@ -2,6 +2,7 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const db = require('../config/db');
+const { adminPassword } = require('../lib/admin');
 const protect = require('../middleware/protect');
 
 const router = express.Router();
@@ -17,7 +18,11 @@ router.post('/login', async (req, res) => {
 
   const user = await db.get('SELECT * FROM users WHERE email = ?', email.toLowerCase().trim());
   if (!user || !bcrypt.compareSync(password, user.password)) {
-    return res.status(401).json({ message: 'Email ou mot de passe incorrect' });
+    return res.status(401).json({
+      message: adminPassword()
+        ? 'Email ou mot de passe incorrect'
+        : 'Email ou mot de passe incorrect. Pour choisir un mot de passe, ajoutez ADMIN_PASSWORD dans les variables du site chez Hostinger, puis redémarrez-le.',
+    });
   }
 
   const token = signToken(user.id);

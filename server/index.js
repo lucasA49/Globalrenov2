@@ -5,9 +5,10 @@ require('express-async-errors'); // erreurs des routes async → réponse 500 au
 const cors = require('cors');
 const rateLimit = require('express-rate-limit');
 
+const { uploadsDir } = require('./config/paths');
+const { syncAdmin } = require('./lib/admin');
 const db = require('./config/db'); // initialise la base (fichier local ou Turso)
 
-// Créer l'admin au premier démarrage si la table est vide
 // Si JWT_SECRET n'est pas défini (variables d'environnement perdues lors d'un
 // redéploiement Hostinger), on génère une clé aléatoire et on la garde en base :
 // la connexion admin continue de marcher sans configuration.
@@ -22,18 +23,6 @@ async function ensureJwtSecret() {
     console.log('🔑 JWT_SECRET absent : clé générée et enregistrée en base');
   }
   process.env.JWT_SECRET = row.value;
-}
-
-async function seedAdmin() {
-  const bcrypt = require('bcryptjs');
-  const email = (process.env.ADMIN_EMAIL || 'admin@globalreno.fr').toLowerCase();
-  const password = process.env.ADMIN_PASSWORD || 'GlobalReno2024!';
-  const existing = await db.get('SELECT id FROM users WHERE email = ?', email);
-  if (!existing) {
-    const hash = bcrypt.hashSync(password, 12);
-    await db.run('INSERT INTO users (email, password, name) VALUES (?, ?, ?)', email, hash, 'Admin Global Réno');
-    console.log('✅ Admin créé :', email);
-  }
 }
 
 const authRoutes = require('./routes/auth');
@@ -67,7 +56,7 @@ app.use(cors({
 
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+app.use('/uploads', express.static(uploadsDir, { maxAge: '30d' }));
 
 const globalLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 200 });
 const authLimiter = rateLimit({
@@ -164,6 +153,6 @@ if (hasDist) {
 }
 
 const PORT = process.env.PORT || 5001;
-db.ready.then(ensureJwtSecret).then(seedAdmin).then(() => {
+db.ready.then(syncAdmin).then(ensureJwtSecret).then(() => {
   app.listen(PORT, () => console.log(`🚀 Global Réno → http://localhost:${PORT}`));
 });

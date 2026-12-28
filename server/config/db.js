@@ -1,10 +1,8 @@
 const { createClient } = require('@libsql/client');
-const path = require('path');
+const { dbFile: localFile } = require('./paths');
 
-// Par défaut : fichier SQLite. DATABASE_PATH permet de le placer HORS du
-// dossier de l'app (ex. sur Hostinger, pour qu'un redéploiement ne l'écrase pas).
+// Par défaut : fichier SQLite, placé hors du dossier de l'app (voir paths.js).
 // TURSO_DATABASE_URL (optionnel) : base distante Turso, pour un hébergeur sans disque persistant.
-const localFile = process.env.DATABASE_PATH || path.join(__dirname, '../database.db');
 const client = createClient(
   process.env.TURSO_DATABASE_URL
     ? { url: process.env.TURSO_DATABASE_URL, authToken: process.env.TURSO_AUTH_TOKEN }
