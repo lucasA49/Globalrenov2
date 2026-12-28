@@ -3,6 +3,7 @@ const db = require('../config/db');
 const protect = require('../middleware/protect');
 const { upload, processImage } = require('../middleware/upload');
 const { readStats } = require('../lib/stats');
+const { listLeads, setDone, deleteLead } = require('../lib/leads');
 const { generateId, generateSlug, rowToArticle } = require('../lib/helpers');
 
 const router = express.Router();
@@ -11,6 +12,21 @@ router.use(protect);
 // GET /api/admin/stats?days=30 — visites, appels et devis
 router.get('/stats', async (req, res) => {
   res.json(await readStats([7, 30, 90].includes(Number(req.query.days)) ? Number(req.query.days) : 30));
+});
+
+// Demandes reçues par le formulaire
+router.get('/leads', async (_req, res) => {
+  res.json(await listLeads());
+});
+
+router.put('/leads/:id', async (req, res) => {
+  const { changes } = await setDone(req.params.id, req.body.done === true);
+  res.sendStatus(changes ? 204 : 404);
+});
+
+router.delete('/leads/:id', async (req, res) => {
+  const { changes } = await deleteLead(req.params.id);
+  res.sendStatus(changes ? 204 : 404);
 });
 
 // GET /api/admin/articles — liste complète

@@ -37,6 +37,8 @@ const authRoutes = require('./routes/auth');
 const articlesRoutes = require('./routes/articles');
 const adminRoutes = require('./routes/admin');
 const statsRoutes = require('./routes/stats');
+const leadsRoutes = require('./routes/leads');
+const { purgeOldLeads } = require('./lib/leads');
 const { listArticles, findArticle } = require('./lib/articles');
 const { renderArticle, renderList } = require('./lib/blogPages');
 
@@ -80,6 +82,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/articles', articlesRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/stats', statsRoutes);
+app.use('/api/leads', leadsRoutes);
 
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', db: process.env.TURSO_DATABASE_URL ? 'Turso' : 'SQLite', timestamp: new Date() }));
 
@@ -165,5 +168,6 @@ const PORT = process.env.PORT || 5001;
 // Un souci sur les articles ne doit pas empêcher le site de démarrer.
 const publishArticles = () => syncArticles().catch((err) => console.error('Articles non synchronisés :', err));
 db.ready.then(syncAdmin).then(ensureJwtSecret).then(publishArticles).then(() => {
+  purgeOldLeads().catch((err) => console.error('Anciennes demandes non supprimées :', err));
   app.listen(PORT, () => console.log(`🚀 Global Réno → http://localhost:${PORT}`));
 });
