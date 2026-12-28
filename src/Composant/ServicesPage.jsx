@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   Check, ShieldCheck, Home, Sparkles,
   BrickWall, Droplets, Leaf,
@@ -10,6 +10,7 @@ import {
 const servicesData = [
   {
     id: 1,
+    page: "/peinture-interieure-exterieure",
     anchor: "service-1", // Doit matcher le NavLink (to="/services#service-1")
     title: "Peinture intérieure & extérieure",
     description: "Donnez vie à vos espaces avec nos services de peinture haut de gamme.",
@@ -23,6 +24,7 @@ const servicesData = [
   },
   {
     id: 2,
+    page: "/ravalement-facade",
     anchor: "service-2",
     title: "Ravalement & enduit de façade",
     description: "Protégez votre structure contre les intempéries et redonnez-lui son éclat.",
@@ -36,11 +38,12 @@ const servicesData = [
   },
   {
     id: 3,
+    page: "/isolation-thermique-exterieure",
     anchor: "service-3",
     title: "Isolation thermique extérieure",
-    description: "Réduisez vos factures d'énergie et améliorez votre confort thermique. Entreprise certifiée RGE : vos travaux peuvent être éligibles à MaPrimeRénov' et aux primes CEE.",
+    description: "Réduisez vos factures d'énergie et améliorez votre confort thermique. Entreprise certifiée RGE : primes CEE possibles, et MaPrimeRénov' dans le cadre d'une rénovation d'ampleur.",
     imageSrc: "/iteserv.png",
-    checklist: ["Zéro ponts thermiques", "Gain de confort", "Certifié RGE — éligible aides de l'État"],
+    checklist: ["Zéro ponts thermiques", "Gain de confort", "Entreprise certifiée RGE"],
     benefits: [
       { icon: Coins, text: "Économies", color: "text-yellow-600" },
       { icon: ThermometerSun, text: "Confort", color: "text-red-500" },
@@ -49,6 +52,7 @@ const servicesData = [
   },
   {
     id: 4,
+    page: "/couverture-toiture",
     anchor: "service-4",
     title: "Couverture & toiture",
     description: "Réparation de fuites, remplacement de tuiles, démoussage et entretien de votre toiture pour la protéger durablement.",
@@ -99,6 +103,9 @@ const ServiceSection = ({ service, isReversed }) => (
           </div>
         ))}
       </div>
+      <Link to={service.page} className="inline-block text-[#4F7A28] font-bold hover:underline">
+        {service.title} : tout savoir →
+      </Link>
     </div>
   </div>
 );
