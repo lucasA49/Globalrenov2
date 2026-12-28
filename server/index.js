@@ -6,6 +6,7 @@ const cors = require('cors');
 const rateLimit = require('express-rate-limit');
 
 const db = require('./config/db'); // initialise la base (fichier local ou Turso)
+const { syncArticles } = require('./lib/syncArticles');
 
 // Créer l'admin au premier démarrage si la table est vide
 // Si JWT_SECRET n'est pas défini (variables d'environnement perdues lors d'un
@@ -164,6 +165,8 @@ if (hasDist) {
 }
 
 const PORT = process.env.PORT || 5001;
-db.ready.then(ensureJwtSecret).then(seedAdmin).then(() => {
+// Un souci sur les articles ne doit pas empêcher le site de démarrer.
+const publishArticles = () => syncArticles().catch((err) => console.error('Articles non synchronisés :', err));
+db.ready.then(ensureJwtSecret).then(seedAdmin).then(publishArticles).then(() => {
   app.listen(PORT, () => console.log(`🚀 Global Réno → http://localhost:${PORT}`));
 });
