@@ -85,7 +85,7 @@ export const SERVICE_PAGES = [
       },
       {
         h2: 'Faut-il une déclaration de travaux ?',
-        text: 'Oui si la couleur ou les matériaux changent. Si vous refaites la façade à l’identique, aucune formalité n’est demandée en général, sauf en secteur protégé ou si la commune a décidé de soumettre les ravalements à autorisation. À Plabennec, la ville a publié un guide de coloration pour les façades du centre-ville et demande une déclaration préalable.',
+        text: 'Oui si la couleur ou les matériaux changent. Si vous refaites la façade à l’identique, aucune formalité n’est demandée en général, sauf en secteur protégé ou si la commune a décidé de soumettre les ravalements à autorisation. À Cholet, le centre-ville et une partie du Puy-Saint-Bonnet sont classés site patrimonial remarquable : l’architecte des Bâtiments de France y donne son avis sur les travaux de façade. À Plabennec, la ville a publié un guide de coloration pour les façades du centre-ville et demande une déclaration préalable.',
         link: { href: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F36779', label: 'Voir les règles sur service-public.gouv.fr' },
       },
     ],

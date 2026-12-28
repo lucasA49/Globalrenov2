@@ -1,1 +1,0 @@
-import{c as t,j as i}from"./index-D8mUNvQD.js";import{A as m}from"./AdminArticleForm-DntRFmRr.js";import"./AuthAdminContext-XJSWB-RP.js";import"./index-BCn5QfZZ.js";import"./AdminLayout-DnaEwyhN.js";import"./api-DzWBx7oc.js";import"./eye-CJprw9lw.js";function d(){const{id:r}=t();return i.jsx(m,{articleId:r})}export{d as default};

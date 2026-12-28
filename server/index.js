@@ -39,6 +39,8 @@ async function seedAdmin() {
 const authRoutes = require('./routes/auth');
 const articlesRoutes = require('./routes/articles');
 const adminRoutes = require('./routes/admin');
+const { listArticles, findArticle } = require('./lib/articles');
+const { renderArticle, renderList } = require('./lib/blogPages');
 
 const app = express();
 // Derrière le proxy Hostinger : vraie IP du visiteur pour le rate-limit
@@ -141,6 +143,18 @@ if (hasDist) {
 
   // extensions: /services sert services.html (page prérendue pour le GEO)
   app.use(express.static(distPath, { extensions: ['html'] }));
+  // Blog : HTML complet pour Google et les IA, et vraie 404 si l'article n'existe pas.
+  const spa = fs.readFileSync(path.join(distPath, 'spa.html'), 'utf8');
+  app.get('/blog', async (req, res, next) => {
+    if (req.query.category || req.query.page) return next();
+    res.send(renderList(spa, await listArticles()));
+  });
+  app.get('/blog/:slug', async (req, res) => {
+    const data = await findArticle(req.params.slug);
+    if (!data) return res.status(404).send(spa);
+    res.send(renderArticle(spa, data));
+  });
+
   // Seuls le blog et l'admin passent par la coquille SPA : toute autre URL est
   // inconnue et renvoie un vrai code 404 (sinon Google y voit des « soft 404 »).
   app.get('*', (req, res) => {
