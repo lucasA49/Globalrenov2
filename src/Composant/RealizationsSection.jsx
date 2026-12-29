@@ -36,9 +36,9 @@ export default function RealizationsSection() {
   return (
     <section id="travaux" className="py-16 md:py-20 bg-white scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-extrabold text-gray-900 text-center mb-4">Les travaux que nous réalisons</h2>
+        <h2 className="text-3xl font-extrabold text-gray-900 text-center mb-4">Façade, peinture et isolation</h2>
         <p className="mb-12 text-lg text-gray-600 max-w-3xl mx-auto text-center">
-          Façade, peinture, isolation : découvrez ce que nous pouvons faire chez vous.
+          Découvrez ce que nous pouvons faire chez vous.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
