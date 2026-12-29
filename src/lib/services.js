@@ -11,6 +11,8 @@ const DEVIS = {
 export const SERVICE_PAGES = [
   {
     path: '/isolation-thermique-exterieure',
+    photo: 'isolation-exterieure',
+    photoAlt: "Artisan qui pose des panneaux isolants sur le mur d'une maison",
     name: 'Isolation thermique par l’extérieur (ITE)',
     title: 'Isolation extérieure à Cholet et Plabennec | Global Réno RGE',
     description:
@@ -57,6 +59,8 @@ export const SERVICE_PAGES = [
   },
   {
     path: '/ravalement-facade',
+    photo: 'ravalement-facade',
+    photoAlt: "Artisan qui applique un enduit sur une façade",
     name: 'Ravalement et enduit de façade',
     title: 'Ravalement de façade à Cholet et Plabennec | Global Réno',
     description:
@@ -103,6 +107,8 @@ export const SERVICE_PAGES = [
   },
   {
     path: '/couverture-toiture',
+    photo: 'couverture-toiture',
+    photoAlt: "Couvreur qui remplace des ardoises sur un toit",
     name: 'Couverture et toiture',
     title: 'Toiture à Cholet et Plabennec : réparation | Global Réno',
     description:
@@ -148,6 +154,8 @@ export const SERVICE_PAGES = [
   },
   {
     path: '/peinture-interieure-exterieure',
+    photo: 'peintureextint',
+    photoAlt: "Maison à la façade peinte en blanc et peintre au travail dans une pièce",
     name: 'Peinture intérieure et extérieure',
     title: 'Peintre à Cholet et Plabennec : intérieur, façade | Global Réno',
     description:

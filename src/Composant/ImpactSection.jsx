@@ -34,7 +34,7 @@ const ImpactSection = () => {
           <Photo
             name="apresfacade"
             sizes="(max-width: 1023px) 100vw, 1024px"
-            alt="Bâtiment rénové" 
+            alt="Maison après les travaux : enduit clair et volets bleus" 
             className="absolute inset-0 w-full h-full object-cover object-[center_30%]" 
           />
           
@@ -50,7 +50,7 @@ const ImpactSection = () => {
             <Photo
               name="avantfacade"
               sizes="(max-width: 1023px) 100vw, 1024px"
-              alt="Bâtiment avant" 
+              alt="La même maison pendant l'isolation : panneaux isolants posés sur les murs" 
               className="absolute inset-0 w-full h-full object-cover object-[center_30%]"
             />
             <div className="absolute top-4 left-4 bg-gray-800/90 text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-md">

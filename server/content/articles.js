@@ -111,8 +111,8 @@ module.exports = [
     excerpt:
       "Votre façade est à refaire et vous vous demandez s'il faut en profiter pour isoler. Voici comment décider, et les cas où la loi vous y oblige.",
     category: 'facade',
-    image: '/img/iteserv-1200.webp',
-    imageAlt: 'Maison entourée d’un échafaudage pendant des travaux de façade',
+    image: '/img/ravalement-facade-1200.webp',
+    imageAlt: 'Artisan qui applique un enduit sur une façade',
     cityTags: ['Cholet', 'Plabennec'],
     createdAt: '2026-12-28 16:59:00',
     content: `
@@ -186,8 +186,8 @@ module.exports = [
     excerpt:
       "Tuiles envolées ou fuite après un coup de vent : les bons gestes dans l'ordre, le délai pour prévenir votre assurance et les pièges à éviter.",
     category: 'entretien',
-    image: '/img/facadeserv-1200.webp',
-    imageAlt: 'Maison avec une toiture en tuiles',
+    image: '/img/couverture-toiture-1200.webp',
+    imageAlt: 'Couvreur qui remplace des ardoises sur un toit',
     cityTags: ['Cholet', 'Plabennec'],
     createdAt: '2026-12-28 16:58:00',
     content: `

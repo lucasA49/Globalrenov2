@@ -312,13 +312,14 @@ function plabennecSchema() {
   };
 }
 
-export function serviceSchema({ name, description, path }) {
+export function serviceSchema({ name, description, path, photo }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name,
     serviceType: name,
     description,
+    image: `${SITE}/img/${photo}-1200.webp`,
     url: `${SITE}${path}`,
     provider: { '@id': BUSINESS_ID },
     areaServed: [...BUSINESS.areaServed, ...PLABENNEC.areaServed],
