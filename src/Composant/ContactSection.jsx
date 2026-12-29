@@ -9,7 +9,7 @@ const ContactSection = () => {
       {/* Image de fond avec superposition verte */}
       <div className="absolute  inset-0 z-0">
         <Photo
-          name="contact"
+          name="contact-fond"
           alt=""
           className="w-full h-full object-cover"
         />
