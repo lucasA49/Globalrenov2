@@ -16,7 +16,7 @@ export default function RealizationsBannerDesktop() {
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 space-y-8">
         <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900">
-          NOS RÉALISATIONS
+          NOS TYPES DE TRAVAUX
           <span className="block mt-3 w-24 h-1.5 bg-[#4A7326] rounded-full"></span>
         </h1>
 
