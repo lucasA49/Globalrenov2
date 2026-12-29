@@ -2,9 +2,9 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Award, Briefcase, Home, Leaf, Paintbrush, Users } from 'lucide-react';
 import Photo from './Photo';
 
-// Images d'illustration : ce ne sont pas des photos de nos chantiers, et la page le dit.
-// Pour un vrai chantier (photo réelle, lieu et surface confirmés par le client),
-// ajouter une fiche à part, sans la mention « Image d'illustration ».
+// Ces visuels présentent des types de travaux, pas des chantiers précis :
+// ne pas y associer de lieu, d'année, de surface ni d'avis client.
+// Un vrai chantier (photo réelle, informations confirmées) a sa propre fiche.
 const works = [
   {
     title: "Rénovation de façade",
@@ -38,22 +38,19 @@ export default function RealizationsSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-3xl font-extrabold text-gray-900 text-center mb-4">Les travaux que nous réalisons</h2>
         <p className="mb-12 text-lg text-gray-600 max-w-3xl mx-auto text-center">
-          Trois exemples de travaux, en images d'illustration. Plus bas, un avant / après.
+          Façade, peinture, isolation : découvrez ce que nous pouvons faire chez vous.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {works.map((work) => (
             <div key={work.to} className="bg-white rounded-3xl overflow-hidden shadow-xl border border-gray-100 flex flex-col">
-              <div className="relative h-64 overflow-hidden">
+              <div className="h-64 overflow-hidden">
                 <Photo
                   name={work.photo}
                   sizes="(max-width: 767px) 100vw, 400px"
-                  alt={`${work.title} (image d'illustration)`}
+                  alt={work.title}
                   className="w-full h-full object-cover"
                 />
-                <span className="absolute bottom-3 left-3 bg-gray-900/85 text-white px-3 py-1 rounded-full text-xs font-medium">
-                  Image d'illustration
-                </span>
               </div>
 
               <div className="p-8 flex flex-col flex-grow">
