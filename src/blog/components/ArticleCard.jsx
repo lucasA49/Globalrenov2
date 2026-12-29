@@ -1,3 +1,4 @@
+import { versioned } from '../../lib/image';
 import { Link } from 'react-router-dom';
 import { Calendar, Tag } from 'lucide-react';
 
@@ -27,7 +28,7 @@ export default function ArticleCard({ article }) {
       <div className="relative h-52 bg-gray-100 overflow-hidden flex-shrink-0">
         {article.image ? (
           <img
-            src={article.image.startsWith('http') ? article.image : `${API_URL}${article.image}`}
+            src={article.image.startsWith('http') ? article.image : `${API_URL}${versioned(article.image)}`}
             alt={article.imageAlt || article.title}
             loading="lazy"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

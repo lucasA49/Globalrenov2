@@ -1,3 +1,4 @@
+import { versioned } from '../../lib/image';
 import { Link } from 'react-router-dom';
 import { Calendar } from 'lucide-react';
 
@@ -16,7 +17,7 @@ export default function RelatedArticles({ articles }) {
           >
             {article.image && (
               <img
-                src={article.image}
+                src={versioned(article.image)}
                 alt={article.imageAlt || article.title}
                 loading="lazy"
                 className="w-full h-32 object-cover rounded-lg mb-4 group-hover:scale-[1.02] transition-transform"

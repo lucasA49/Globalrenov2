@@ -1,3 +1,5 @@
+import { IMG_VERSION } from "../lib/image";
+
 const WIDTHS = [480, 800, 1200, 1920];
 
 // Photo de public/img, en plusieurs tailles : le navigateur télécharge
@@ -6,8 +8,8 @@ const WIDTHS = [480, 800, 1200, 1920];
 export default function Photo({ name, alt, sizes = "100vw", priority = false, className }) {
   return (
     <img
-      src={`/img/${name}-1200.webp`}
-      srcSet={WIDTHS.map((w) => `/img/${name}-${w}.webp ${w}w`).join(", ")}
+      src={`/img/${name}-1200.webp?v=${IMG_VERSION}`}
+      srcSet={WIDTHS.map((w) => `/img/${name}-${w}.webp?v=${IMG_VERSION} ${w}w`).join(", ")}
       sizes={sizes}
       alt={alt}
       loading={priority ? "eager" : "lazy"}
