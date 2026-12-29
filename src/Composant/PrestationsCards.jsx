@@ -1,5 +1,4 @@
 import { NavLink } from "react-router-dom";
-import { CloudRain } from "lucide-react";
 import Photo from "./Photo";
 
 export default function PrestationsCards() {
@@ -25,7 +24,7 @@ export default function PrestationsCards() {
             <Photo
               name="peinture-pro"
               sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 300px"
-              alt="Peinture professionnelle bâtiment"
+              alt="Salon lumineux avec un mur peint en vert"
               className="h-56 w-full object-cover group-hover:scale-105 transition duration-300"
             />
             <div className="p-8">
@@ -45,9 +44,9 @@ export default function PrestationsCards() {
           {/* CARD 2 - RAVALEMENT */}
           <div className="group bg-gray-50 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition">
             <Photo
-              name="facade"
+              name="ravalement-facade"
               sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 300px"
-              alt="Ravalement de façade professionnel"
+              alt="Artisan qui applique un enduit sur une façade"
               className="h-56 w-full object-cover group-hover:scale-105 transition duration-300"
             />
             <div className="p-8">
@@ -69,7 +68,7 @@ export default function PrestationsCards() {
             <Photo
               name="ite"
               sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 300px"
-              alt="Isolation thermique extérieure"
+              alt="Artisan qui pose des panneaux isolants sur un mur extérieur"
               className="h-56 w-full object-cover group-hover:scale-105 transition duration-300"
             />
             <div className="p-8">
@@ -87,11 +86,13 @@ export default function PrestationsCards() {
           </div>
 
           {/* CARD 4 - TOITURE */}
-          {/* TODO Lucas : envoie une photo de chantier toiture pour remplacer cette icône par une vraie image */}
           <div className="group bg-gray-50 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition">
-            <div className="h-56 w-full flex items-center justify-center bg-gradient-to-br from-[#4A7326]/10 to-[#4A7326]/20 group-hover:scale-105 transition duration-300">
-              <CloudRain className="w-16 h-16 text-[#4A7326]" strokeWidth={1.5} />
-            </div>
+            <Photo
+              name="couverture-toiture"
+              sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 300px"
+              alt="Couvreur qui remplace des ardoises sur un toit"
+              className="h-56 w-full object-cover group-hover:scale-105 transition duration-300"
+            />
             <div className="p-8">
               <h3 className="text-xl font-semibold text-gray-900">Couverture & toiture</h3>
               <p className="mt-4 text-gray-600 text-sm">
@@ -110,4 +111,4 @@ export default function PrestationsCards() {
       </div>
     </section>
   );
-}
+}

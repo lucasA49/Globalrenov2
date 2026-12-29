@@ -5,7 +5,7 @@ import {
   Check, ShieldCheck, Home, Palette,
   BrickWall, Droplets, Leaf,
   Coins, ThermometerSun, Globe,
-  Hammer, CloudRain, Wrench
+  Hammer, Wrench
 } from 'lucide-react';
 
 const servicesData = [
@@ -16,6 +16,7 @@ const servicesData = [
     title: "Peinture intérieure & extérieure",
     description: "Donnez vie à vos espaces avec nos services de peinture haut de gamme.",
     photo: "peintureextint",
+    photoAlt: "Maison à la façade peinte en blanc et peintre au travail dans une pièce",
     checklist: ["Protection durable", "Valorisation du bien", "Finitions parfaites"],
     benefits: [
       { icon: ShieldCheck, text: "Protection durable", color: "text-green-600" },
@@ -29,7 +30,8 @@ const servicesData = [
     anchor: "service-2",
     title: "Ravalement & enduit de façade",
     description: "Protégez votre structure contre les intempéries et redonnez-lui son éclat.",
-    photo: "facadeserv",
+    photo: "ravalement-facade",
+    photoAlt: "Artisan qui applique un enduit sur une façade",
     checklist: ["Traitement curatif", "Imperméabilisation", "Respect du bâti"],
     benefits: [
       { icon: BrickWall, text: "Renfort", color: "text-orange-600" },
@@ -43,7 +45,8 @@ const servicesData = [
     anchor: "service-3",
     title: "Isolation thermique extérieure",
     description: "Réduisez vos factures d'énergie et améliorez votre confort thermique. Entreprise certifiée RGE : primes CEE possibles, et MaPrimeRénov' dans le cadre d'une rénovation d'ampleur.",
-    photo: "iteserv",
+    photo: "isolation-exterieure",
+    photoAlt: "Artisan qui pose des panneaux isolants sur le mur d'une maison",
     checklist: ["Zéro ponts thermiques", "Gain de confort", "Entreprise certifiée RGE"],
     benefits: [
       { icon: Coins, text: "Économies", color: "text-yellow-600" },
@@ -57,9 +60,8 @@ const servicesData = [
     anchor: "service-4",
     title: "Couverture & toiture",
     description: "Réparation de fuites, remplacement de tuiles, démoussage et entretien de votre toiture pour la protéger durablement.",
-    // TODO Lucas : envoie-moi une photo d'un de tes chantiers toiture et je
-    // remplace ce visuel par une vraie photo (photo: "toiture").
-    iconFallback: CloudRain,
+    photo: "couverture-toiture",
+    photoAlt: "Couvreur qui remplace des ardoises sur un toit",
     checklist: ["Réparation de fuites", "Remplacement de tuiles", "Démoussage & entretien"],
     benefits: [
       { icon: Hammer, text: "Réparation", color: "text-orange-600" },
@@ -76,13 +78,7 @@ const ServiceSection = ({ service, isReversed }) => (
   >
     <div className="w-full lg:w-1/2">
       <div className="aspect-[4/3] rounded-3xl overflow-hidden shadow-xl">
-        {service.photo ? (
-          <Photo name={service.photo} alt={service.title} sizes="(max-width: 1023px) 100vw, 600px" className="w-full h-full object-cover" />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#4A7326]/10 to-[#4A7326]/20">
-            <service.iconFallback className="w-24 h-24 text-[#4A7326]" strokeWidth={1.5} />
-          </div>
-        )}
+        <Photo name={service.photo} alt={service.photoAlt} sizes="(max-width: 1023px) 100vw, 600px" className="w-full h-full object-cover" />
       </div>
     </div>
     <div className="w-full lg:w-1/2 space-y-6">

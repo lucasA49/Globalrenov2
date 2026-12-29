@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import Header from "../Composant/Header";
 import Footer from "../Composant/Footer";
 import SeoHead from "../Composant/SeoHead";
+import Photo from "../Composant/Photo";
 import PageIntro from "../Composant/PageIntro";
 import FaqSection from "../Composant/FaqSection";
 import AgencesSection from "../Composant/AgencesSection";
@@ -21,13 +22,21 @@ export default function ServiceDetail({ service }) {
         title={service.title}
         description={service.description}
         path={service.path}
+        image={`/img/${service.photo}-1200.webp`}
         schemas={[serviceSchema(service), breadcrumbSchema([service]), faqSchema(service.faq)]}
       />
       <Header />
       <main>
         <PageIntro crumb={service.name} h1={service.h1} intro={service.intro} />
 
-        <div className="max-w-4xl mx-auto px-6 py-16 space-y-14">
+        <div className="max-w-4xl mx-auto px-6 py-12 md:py-16 space-y-14">
+          <Photo
+            name={service.photo}
+            alt={service.photoAlt}
+            sizes="(max-width: 895px) 100vw, 848px"
+            className="w-full aspect-[4/3] md:aspect-[2/1] object-cover rounded-2xl shadow-lg"
+          />
+
           {service.sections.map(({ h2, text, list, link }) => (
             <section key={h2}>
               <h2 className="text-2xl md:text-3xl font-bold text-gray-900">{h2}</h2>

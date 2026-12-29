@@ -1,21 +1,25 @@
 import { NavLink } from "react-router-dom";
 import Photo from "./Photo";
+import { versioned } from "../lib/image";
 
 export default function HeroPrestation() {
   return (
     <section className="relative flex min-h-[max(70vh,500px)] mt-20 w-full">
       
       {/* IMAGE */}
-      <Photo
-        name="banniere-prestation"
-        alt="Travaux de rénovation professionnelle"
-        sizes="(max-width: 767px) 180vw, 100vw"
-        priority
-        className="absolute inset-0 w-full h-full object-cover"
-      />
+      <picture>
+        {/* Recadrage vertical sur la maison : plus net et plus léger sur téléphone */}
+        <source media="(max-width: 767px)" srcSet={versioned("/img/maison-accueil-mobile-800.webp")} />
+        <Photo
+          name="maison-accueil"
+          alt="Maison à la façade rénovée, avec volets et toit en ardoise"
+          priority
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+      </picture>
 
-      {/* Voile sombre : sans lui, le texte blanc est illisible sur le blanc de la photo */}
-      <div className="absolute inset-0 bg-black/60 md:bg-transparent md:bg-gradient-to-r md:from-black/80 md:via-black/60 md:to-black/10"></div>
+      {/* Voile sombre : garde le texte blanc lisible sur la photo */}
+      <div className="absolute inset-0 bg-black/60 md:bg-transparent md:bg-gradient-to-r md:from-black/80 md:via-black/55 md:to-transparent"></div>
 
       {/* CONTENU */}
  <div className="relative z-10 w-full flex items-center py-12">
