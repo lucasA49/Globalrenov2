@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Photo from './Photo';
 import {
-  Check, ShieldCheck, Home, Sparkles,
+  Check, ShieldCheck, Home, Palette,
   BrickWall, Droplets, Leaf,
   Coins, ThermometerSun, Globe,
   Hammer, CloudRain, Wrench
@@ -20,7 +20,7 @@ const servicesData = [
     benefits: [
       { icon: ShieldCheck, text: "Protection durable", color: "text-green-600" },
       { icon: Home, text: "Valorisation", color: "text-green-600" },
-      { icon: Sparkles, text: "Esthétique", color: "text-yellow-500" },
+      { icon: Palette, text: "Esthétique", color: "text-yellow-500" },
     ]
   },
   {

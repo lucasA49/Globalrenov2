@@ -13,6 +13,8 @@ const json = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
 const iso = (date) => (date ? `${date.replace(' ', 'T').replace(/Z$/, '')}Z` : undefined);
 const frDate = (date) =>
   new Date(iso(date)).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' });
+// Même numéro que IMG_VERSION dans src/lib/image.js : l'image n'est alors téléchargée qu'une fois.
+const versioned = (url) => (url.startsWith('/img/') ? `${url}?v=2` : url);
 const absolute = (url) => (url ? new URL(url, SITE).href : `${SITE}/globalreno.png`);
 
 function page(template, { title, description, path, type, image, schemas, body, data }) {
