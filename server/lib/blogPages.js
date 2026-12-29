@@ -88,7 +88,7 @@ function renderArticle(template, { article, related }) {
         <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">${esc(article.title)}</h1>
         <p class="text-sm text-gray-500">Publié le ${frDate(article.createdAt)}, mis à jour le ${frDate(article.updatedAt)}</p>
         ${article.excerpt ? `<p class="text-xl text-gray-500 my-6">${esc(article.excerpt)}</p>` : ''}
-        ${article.image ? `<img src="${esc(article.image)}" alt="${esc(article.imageAlt || article.title)}" class="w-full h-64 md:h-96 object-cover rounded-2xl mb-10">` : ''}
+        ${article.image ? `<img src="${esc(versioned(article.image))}" alt="${esc(article.imageAlt || article.title)}" class="w-full h-64 md:h-96 object-cover rounded-2xl mb-10">` : ''}
         <div class="prose prose-lg max-w-none">${content}</div>
       </article>
       ${related.length ? `<h2>Articles liés</h2><ul>${links(related)}</ul>` : ''}

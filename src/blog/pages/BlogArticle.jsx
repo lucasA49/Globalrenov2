@@ -1,3 +1,4 @@
+import { versioned } from '../../lib/image';
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -157,7 +158,7 @@ export default function BlogArticle() {
           {article.image && (
             <div className="mb-10 rounded-2xl overflow-hidden">
               <img
-                src={article.image}
+                src={versioned(article.image)}
                 alt={article.imageAlt || article.title}
                 className="w-full h-64 md:h-96 object-cover"
               />
